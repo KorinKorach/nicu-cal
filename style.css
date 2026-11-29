@@ -221,3 +221,7 @@ body.babyflow .clrhome{display:block}
 .range b{font-weight:600;font-size:16px}
 
 .zs{font-size:15px;font-weight:600;color:var(--blue)}
+.card.recs{background:#fff;border:1px solid var(--line,#d0d7e2);text-align:right}
+.card.recs p{margin:8px 0 4px}
+.card.recs ul{margin:4px 0;padding-right:20px}
+.card.recs li{margin:3px 0}
