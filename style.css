@@ -225,3 +225,6 @@ body.babyflow .clrhome{display:block}
 .card.recs p{margin:8px 0 4px}
 .card.recs ul{margin:4px 0;padding-right:20px}
 .card.recs li{margin:3px 0}
+.card.recs .rectitle{display:block;margin-bottom:14px}
+.card.recs p b,.card.recs li b{display:inline}
+.card.recs li ul{margin:4px 0 2px;list-style:circle}
