@@ -184,9 +184,9 @@
   });
   render();
 
-  // ---------- שמירה אוטומטית ולידות קודמות (מקומי במכשיר, 24 שעות) ----------
+  // ---------- שמירה אוטומטית ולידות קודמות (מקומי במכשיר, 26 שעות) ----------
   (function () {
-    const KEY = "nc_preemie_v1", TTL = 24 * 3600 * 1000, root = $("preemie");
+    const KEY = "nc_preemie_v1", TTL = 26 * 3600 * 1000, root = $("preemie");
     let store = { cur: null, recs: {} }, restoring = false, timer = null;
     try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.recs) store = x; } catch (e) {}
     const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
