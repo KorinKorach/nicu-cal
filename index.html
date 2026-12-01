@@ -4,15 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicu Cal</title>
-<link rel="stylesheet" href="style.css?v=202611292233">
+<link rel="stylesheet" href="style.css?v=202612011900">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0F766E">
 <meta name="apple-mobile-web-app-title" content="Nicu Cal">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+#splash{position:fixed;inset:0;z-index:99;background:#f4f7fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .25s}
+#splash.off{opacity:0;pointer-events:none}
+#splash img{width:84px;height:84px;border-radius:18px}
+#splash b{font-size:22px;color:#17252F}
+#splash i{width:34px;height:34px;border:4px solid #cfe3e0;border-top-color:#0F766E;border-radius:50%;animation:spl 0.9s linear infinite}
+@keyframes spl{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#splash i{animation-duration:3s}}
+</style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="טוען"><img src="icons/icon-192.png" alt=""><b>Nicu Cal</b><i></i></div>
 <header><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40"><h1>Nicu Cal</h1></header>
 
 <main>
@@ -331,16 +341,10 @@
 
 <footer>כלי עזר בלבד. ההוראה הרפואית היא הקובעת. הנתונים לא נשלחים ולא נשמרים, למעט שמירה מקומית במכשיר בלשונית "קבלת פג ליחידה".<br><span class="credit">עדכון אחרון: נובמבר 2026</span><br><br><span class="credit">נבנה על ידי קורין קורח, אחות מוסמכת, טיפול מיוחד ביילוד,<br>בעזרת <bdi dir="ltr">Claude Code</bdi></span></footer>
 
-<script src="js/age.js?v=202611292233"></script>
-<script src="js/pku.js?v=202611292233"></script>
-<script src="js/bili-aap-data.js?v=202611292233"></script>
-<script src="js/bili.js?v=202611292233"></script>
-<script src="js/sepsis.js?v=202611292233"></script>
-<script src="js/sga.js?v=202611292233"></script>
-<script src="js/hc.js?v=202611292233"></script>
-<script src="js/drugs.js?v=202611292233"></script>
-<script src="js/equip.js?v=202611292233"></script>
-<script src="js/app.js?v=202611292233"></script>
-<script src="js/preemie.js?v=202611292233"></script>
+<script src="js/bundle.js?v=202612011900"></script>
+<script>
+(function(){var s=document.getElementById("splash");if(s){s.classList.add("off");setTimeout(function(){s.remove()},400)}
+if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
+</script>
 </body>
 </html>
