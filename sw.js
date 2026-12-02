@@ -1,5 +1,5 @@
 // אחסון במכשיר: טעינה מהירה בכניסות הבאות, ועדכון שקט ברקע
-const VER = "202612021129";
+const VER = "202612021132";
 const CACHE = "nicucal-" + VER;
 const CORE = ["./", "index.html", "style.css", "js/bundle.js", "curves.html", "icons/icon-192.png", "icons/favicon-64.png", "manifest.webmanifest"];
 self.addEventListener("install", (e) => {
