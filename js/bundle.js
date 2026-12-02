@@ -895,7 +895,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       const ageTxt = gap >= 2 ? "" : h < 48 ? "<b>מתחת לגיל 48 שעות</b> " : "<b>בני 48 שעות ומעלה</b> ";
       body = "<p>המלצות מעקב לפני שחרור, ליילודים " + ageTxt + "שלא קיבלו פוטותרפיה והבילירובין <b>" + num1(gap) + " מ\"ג/ד\"ל</b> מתחת לסף הפוטותרפיה:</p>" + ul(l);
     }
-    return '<div class="card recs"><b class="rectitle">המלצות (<bdi dir="ltr">AAP 2022</bdi>): ' + t + "</b>" + body + "</div>";
+    return '<div class="card recs"><b class="rectitle">המלצות לבדיקות ולמעקב: ' + t + "</b>" + body + "</div>";
   }
   function renderBili() {
     const out = $("bili-out"), ga = parseGA($("bili-ga").value), h = parseFloat($("bili-h").value);
