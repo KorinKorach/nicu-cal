@@ -899,7 +899,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   }
   function renderBili() {
     const out = $("bili-out"), ga = parseGA($("bili-ga").value), h = parseFloat($("bili-h").value);
-    const rf = $("bili-rf").checked, vRaw = $("bili-v").value, v = vRaw === "" ? null : parseFloat(vRaw);
+    const rf = $("bili-rf").checked, vRaw = $("bili-v").value; let v = vRaw === "" ? null : parseFloat(vRaw);
+    if (v !== null && !(v > 0)) v = null;
     const preWarn = ga && !ga.error && twoDigits("bili-ga") && ga.w < 35 ? '<p class="warn"><b>שימו לב: זו לשונית צהבת לשבוע 35 ומעלה.</b><br>לפגים (שבועות 24 עד 34+6) יש לעבור למחשבון "<a href="#" class="golink" id="bili-gopre">צהבת בפגים</a>".</p>' : "";
     $("bili-prewarn").innerHTML = preWarn;
     if (!ga || isNaN(h) || (!ga.error && !twoDigits("bili-ga"))) { out.textContent = ""; return; }
@@ -908,6 +909,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     if (ga.w >= 35) {
       const r = NT.biliAAP(ga.w, h, rf);
       if (r.error) { out.innerHTML = err(r.error); return; }
+      if (v !== null && !isNaN(v)) v = Math.round(v * 10 + 1e-9) / 10; // כמו ב-PediTools: מעגלים את הבילירובין לעשירית לפני ההשוואה לספים
       html = biliCard("<bdi dir=ltr>AAP 2022</bdi> (35 שבועות ומעלה)", r, v, h);
       if (v !== null && !isNaN(v)) html += biliRecs(r, v, h);
     } else {
