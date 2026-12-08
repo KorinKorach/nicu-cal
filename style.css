@@ -270,7 +270,7 @@ body.babyflow .clrhome{display:block}
 .mg-dots i.on{background:#15386B}
 .mg-sub{display:block;margin-top:8px;font-size:14px;font-weight:400}
 .mg-screen{height:260px}
-.mg-ico{width:48px;height:48px;padding:8px;background:#262B47;border-radius:14px} /* רקע כהה כמו בשורת המשימות, כדי שהמסגרת הלבנה תיראה */
+.mg-ico{width:68px;height:68px;padding:8px;background:#262B47;border-radius:14px} /* רקע כהה כמו בשורת המשימות, כדי שהמסגרת הלבנה תיראה */
 .mg-right{align-self:stretch;justify-content:flex-end;padding:6px 10px 6px 0}
 .mg-win .mg-acc{width:88%;margin-top:8px;padding:4px 8px;border-radius:6px;background:#F1F4F8;font-size:12px;font-weight:700;text-align:left}
 .mg-stores{display:flex;justify-content:center;gap:10px;margin-top:10px}
