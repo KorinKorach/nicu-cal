@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicu Cal</title>
-<link rel="stylesheet" href="style.css?v=202612022325">
+<link rel="stylesheet" href="style.css?v=202612081649">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -57,7 +57,10 @@
     <button class="tile" data-tab="drugs">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l4 4-8 8-4-4z"/><path d="M8 16l-5 5M16 8l3-3M17 3l4 4M9.3 13.3l1.4 1.4M11.3 11.3l1.4 1.4M13.3 9.3l1.4 1.4"/></svg>
       <span>תרופות <bdi dir="ltr">IV</bdi></span></button>
-    <button class="tile nopick wide" data-tab="equip">
+    <button class="tile nopick" data-tab="feed">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v3h-4zM8 6h8v2H8zM8 8v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8M8 12h3M8 15h3"/></svg>
+      <span>כלכלה גמישה</span></button>
+    <button class="tile nopick" data-tab="equip">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg>
       <span>הכנת ציוד לפעולות</span></button>
   </div>
@@ -307,6 +310,15 @@
   <details class="src"><summary>מקור והערות</summary>
     <p><a href="https://my.mashlom.me/main/wolfson/new-preemie" target="_blank" rel="noopener">הכלי המקורי באתר <bdi dir="ltr">mashlom.me</bdi></a></p></details>
 </section>
+<section id="feed" class="panel">
+  <h2>כלכלה גמישה</h2>
+  <label>משקל (בק"ג, למשל 2.1) <input id="fl-w" type="number" inputmode="decimal" step="0.001" min="0"></label>
+  <label>מספר ארוחות ביממה <select id="fl-n"><option value="">בחרו…</option><option>6</option><option>7</option><option>8</option></select></label>
+  <div id="fl-out" class="out"></div>
+  <img class="flimg" src="feeding/order-text.png" alt="הנחיות כלכלה גמישה" width="1080">
+  <details class="src"><summary>מקור והערות</summary>
+    <p>מקור: הנוהג במחלקה.</p></details>
+</section>
 <section id="equip" class="panel">
   <h2>הכנת ציוד לפעולות</h2>
   <label>בחר פעולה <select id="eq-sel"><option value="">בחרו…</option></select></label>
@@ -343,7 +355,7 @@
 
 <footer>כלי עזר בלבד. ההוראה הרפואית היא הקובעת. הנתונים לא נשלחים ולא נשמרים, למעט שמירה מקומית במכשיר בלשונית "קבלת פג ליחידה".<br><span class="credit">עדכון אחרון: דצמבר 2026</span><br><br><span class="credit">נבנה על ידי קורין קורח, אחות מוסמכת, טיפול מיוחד ביילוד,<br>בעזרת <bdi dir="ltr">Claude Code</bdi></span></footer>
 
-<script src="js/bundle.js?v=202612022325"></script>
+<script src="js/bundle.js?v=202612081649"></script>
 <script>
 (function(){clearTimeout(window._sp);var s=document.getElementById("splash");if(s){var wait=window._spT?Math.max(0,500-(Date.now()-window._spT)):0;setTimeout(function(){s.classList.add("off");setTimeout(function(){s.remove()},400)},wait)}
 if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();

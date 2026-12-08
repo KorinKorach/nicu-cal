@@ -1,7 +1,7 @@
 # בנייה לפני עדכון האתר: מאחד את קבצי הקוד לקובץ אחד ומעדכן מספרי גרסה.
 # הרצה:  python build.py
 import io, re, time
-ORDER = ["age","pku","bili-aap-data","bili","sepsis","sga","hc","drugs","equip","app","preemie"]
+ORDER = ["age","pku","bili-aap-data","bili","sepsis","sga","hc","drugs","equip","feed","app","preemie"]
 v = time.strftime("%Y%m%d%H%M")
 parts = [io.open("js/%s.js" % n, encoding="utf-8").read() for n in ORDER]
 io.open("js/bundle.js", "w", encoding="utf-8", newline="\n").write("\n;\n".join(parts) + "\n")

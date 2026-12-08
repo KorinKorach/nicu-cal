@@ -228,3 +228,6 @@ body.babyflow .clrhome{display:block}
 .card.recs .rectitle{display:block;margin-bottom:14px}
 .card.recs p b,.card.recs li b{display:inline}
 .card.recs li ul{margin:4px 0 2px;list-style:circle}
+/* כלכלה גמישה */
+.flsub{display:block;font-size:13px;color:#4A5B78}
+.flimg{display:block;width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
