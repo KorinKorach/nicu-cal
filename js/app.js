@@ -391,12 +391,16 @@
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
-    $("dr-dose-row").hidden = drug !== "caf";
+    const anti = drug === "amp" || drug === "cef";
+    $("dr-dose-row").hidden = !anti && drug !== "caf";
+    $("dr-dose-note").hidden = !anti;
+    $("dr-dose").placeholder = anti ? "למשל 100" : "למשל 20";
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
     if (kgIn > 20) { out.innerHTML = err("המשקל מוזן בקילוגרמים (למשל 3.3), לא בגרמים"); return; }
     let r;
-    if (drug === "amp") r = NT.ampicillin(g);
-    else if (drug === "cef") r = NT.cefotaxime(g);
+    const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
+    if (drug === "amp") r = NT.ampicillin(g, typed);
+    else if (drug === "cef") r = NT.cefotaxime(g, typed);
     else if (drug === "caf") {
       const pk = parseFloat($("dr-dose").value);
       if (isNaN(pk)) { out.textContent = ""; return; }
@@ -435,6 +439,7 @@
     if (e.target.closest("#dr-toggle")) { showSteps = !showSteps; renderDrugs(); }
     if (e.target.closest("#dr-calc-open")) { $("calc").hidden = false; }
   });
+  $("dr-drug").addEventListener("input", function () { $("dr-dose").value = ""; });
   ["dr-drug", "dr-w", "dr-ga", "dr-dose"].forEach((i) => $(i).addEventListener("input", function () { manualWE = ""; renderDrugs(); }));
 
   // ---------- מחשבון רגיל ----------
