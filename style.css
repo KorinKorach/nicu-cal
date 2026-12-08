@@ -273,3 +273,6 @@ body.babyflow .clrhome{display:block}
 .mg-ico{width:56px;height:56px}
 .mg-right{align-self:stretch;justify-content:flex-end;padding:6px 10px 6px 0}
 .mg-win .mg-acc{width:88%;margin-top:8px;padding:4px 8px;border-radius:6px;background:#F1F4F8;font-size:12px;font-weight:700;text-align:left}
+.mg-stores{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.mg-stores a{padding:7px 16px;border:1.5px solid #15386B;border-radius:20px;color:#15386B;font-size:14px;font-weight:700;text-decoration:none}
+.mg-mail{white-space:nowrap}
