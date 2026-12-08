@@ -321,10 +321,11 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   }
 
   // אמפיצילין וקלפורן: המינון (מ"ג/ק"ג) לפי ההוראה; אם לא הוזן, 50
-  function antibioticPerKg(perKg) {
+  const MAX_PER_KG = { amp: 100, cef: 200 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
+  function antibioticPerKg(perKg, max) {
     if (perKg === undefined || perKg === null || perKg === "") return { v: 50 };
     if (!(perKg > 0)) return { error: 'יש להזין מינון במ"ג לק"ג לפי ההוראה' };
-    if (perKg > 200) return { error: 'המינון לא סביר. יש להזין במ"ג לק"ג (למשל 50)' };
+    if (perKg > max) return { error: 'המינון לא סביר. יש להזין במ"ג לק"ג (למשל 50)' };
     return { v: perKg };
   }
 
@@ -332,7 +333,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   NT.ampicillin = function (grams, perKg) {
     const w = weightKg(grams);
     if (w.error) return { error: w.error };
-    const pk = antibioticPerKg(perKg);
+    const pk = antibioticPerKg(perKg, MAX_PER_KG.amp);
     if (pk.error) return { error: pk.error };
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
@@ -346,7 +347,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   NT.cefotaxime = function (grams, perKg) {
     const w = weightKg(grams);
     if (w.error) return { error: w.error };
-    const pk = antibioticPerKg(perKg);
+    const pk = antibioticPerKg(perKg, MAX_PER_KG.cef);
     if (pk.error) return { error: pk.error };
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
@@ -401,6 +402,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       o.mode = "pure"; o.dose = we - 3; o.draw = cut2(we / 3); o.give = cut2(o.dose / 3); o.saline = 0;
     } else {
       o.dose = (we * 4) / 5; o.give = 4;
+      if (MAX_PER_KG[drug] && o.dose / r.kg > MAX_PER_KG[drug] + 1e-6) return { error: "המינון שהוזן גדול מדי" };
       o.draw = drug === "amp" ? cut2(we / 200) : drug === "cef" ? cut2((we * 4.5) / 1000) : drug === "caf" ? cut2(we / 25) : cut2(we / 3);
       if (drug === "gen") o.mode = "dilute";
       if (o.draw > 5) return { error: 'המינון שהוזן גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
