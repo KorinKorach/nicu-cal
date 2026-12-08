@@ -269,3 +269,6 @@ body.babyflow .clrhome{display:block}
 .mg-dots i{width:8px;height:8px;border-radius:50%;background:#C3CDDB}
 .mg-dots i.on{background:#15386B}
 .mg-sub{display:block;margin-top:8px;font-size:14px;font-weight:400}
+.mg-screen{height:260px}
+.mg-ico{width:56px;height:56px}
+.mg-shot{display:block;width:96%;height:auto;border:1px solid #B8C4D6;border-radius:6px}
