@@ -353,6 +353,9 @@
   $("baby-clear").addEventListener("click", clearBaby);
 
   // ---------- תרופות IV ----------
+  // קישור לאפליקציה של Micromedex: באייפון/אייפד לחנות של אפל, אחרת ל-Google Play
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+    $("mdx-link").href = "https://apps.apple.com/app/id6471286555";
   const mg = (x) => (Math.round(x * 1000) / 1000).toString();
   const ml = (x) => x.toFixed(2);
   let showSteps = false, manualWE = "";
