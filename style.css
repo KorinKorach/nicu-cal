@@ -276,5 +276,5 @@ body.babyflow .clrhome{display:block}
 .mg-stores{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .mg-stores a{padding:7px 16px;border:1.5px solid #15386B;border-radius:20px;color:#15386B;font-size:14px;font-weight:700;text-decoration:none}
 .mg-mail{white-space:nowrap}
-.dosenote{display:block;margin-top:4px;font-size:13px;color:#4A5B78}
+.dosenote{display:block;text-align:center;margin-top:4px;font-size:13px;color:#4A5B78}
 .dosenote[hidden]{display:none}
