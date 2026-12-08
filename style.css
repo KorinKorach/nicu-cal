@@ -232,3 +232,39 @@ body.babyflow .clrhome{display:block}
 .flsub{display:block;font-size:13px;color:#4A5B78}
 .flimg{display:block;width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
 .tdiv{grid-column:1/-1;width:100%;height:0;margin:3px 0;border:0;border-top:1px solid #C3CDDB}
+/* הדרכת התחברות ל-Micromedex */
+.mg summary{font-weight:700;font-size:15px}
+.mg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:10px}
+.mg-track::-webkit-scrollbar{display:none}
+.mg-card{flex:0 0 100%;box-sizing:border-box;margin:0;padding:0 3px;scroll-snap-align:start;display:flex;flex-direction:column}
+.mg-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mg-top b{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#15386B;color:#fff;font-size:16px}
+.mg-dev{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:#4A5B78}
+.mg-dev svg{width:18px;height:18px;fill:none;stroke:#4A5B78;stroke-width:1.6}
+.mg-screen{height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#EEF4FB;border-radius:14px;overflow:hidden}
+.mg-card figcaption{padding:10px 4px 0;text-align:center;font-size:16px;font-weight:500;line-height:1.4;color:#17252F}
+.mg-phone{width:150px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;background:#fff;border:5px solid #17252F;border-radius:22px}
+.mg-small{padding:8px 10px;gap:6px;border-width:4px;border-radius:16px}
+.mg-app{width:48px;height:48px}.mg-small .mg-app{width:28px;height:28px}
+.mg-win{width:86%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 0 10px;background:#fff;border:1px solid #B8C4D6;border-radius:10px;overflow:hidden}
+.mg-bar{align-self:stretch;padding:3px 10px;background:#DCE5F1;font-size:12px;font-weight:700;color:#15386B;text-align:left}
+.mg-name{font-weight:700;font-size:14px}
+.mg-btn{display:inline-block;padding:4px 18px;border-radius:16px;background:#15386B;color:#fff;font-size:13px}
+.mg-field{width:80%;box-sizing:border-box;padding:4px 8px;border:1px solid #B8C4D6;border-radius:6px;background:#fff;font-size:13px;color:#33465F}
+.mg-row{align-self:stretch;padding:5px 6px;border-radius:8px;font-size:12px;white-space:nowrap}
+.mg-links{display:flex;align-items:center;gap:8px;font-size:11px;color:#33465F;padding:6px 0}
+.mg-links .mg-hit{padding:3px 6px;border-radius:8px;font-weight:700}
+.mg-link{padding:6px 8px;border-radius:8px;color:#1550B0;text-decoration:underline;font-size:12px;text-align:center;margin:0 8px}
+.mg-line{width:80%;height:6px;border-radius:3px;background:#E3E8EF}
+.mg-code{padding:3px 8px;border-radius:8px;font-size:11px;letter-spacing:1px}
+.mg-dim{opacity:.45}
+.mg-arrow{font-size:11px;color:#15386B}
+.mg-hit{box-shadow:0 0 0 3px #E0553A;animation:mgp 1.4s ease-in-out infinite}
+@keyframes mgp{50%{box-shadow:0 0 0 6px rgba(224,85,58,.35)}}
+@media (prefers-reduced-motion:reduce){.mg-hit{animation:none}}
+.mg-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.mg-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid #15386B;background:#fff;color:#15386B;font-size:22px;line-height:1;cursor:pointer}
+.mg-nav button:disabled{opacity:.3;cursor:default}
+.mg-dots{display:flex;gap:6px}
+.mg-dots i{width:8px;height:8px;border-radius:50%;background:#C3CDDB}
+.mg-dots i.on{background:#15386B}
