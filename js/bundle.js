@@ -321,7 +321,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   }
 
   // אמפיצילין וקלפורן: המינון (מ"ג/ק"ג) לפי ההוראה; אם לא הוזן, 50
-  const MAX_PER_KG = { amp: 100, cef: 200 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
+  const MAX_PER_KG = { amp: 100, cef: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
   function antibioticPerKg(perKg, max) {
     if (perKg === undefined || perKg === null || perKg === "") return { v: 50 };
     if (!(perKg > 0)) return { error: 'יש להזין מינון במ"ג לק"ג לפי ההוראה' };
