@@ -271,4 +271,5 @@ body.babyflow .clrhome{display:block}
 .mg-sub{display:block;margin-top:8px;font-size:14px;font-weight:400}
 .mg-screen{height:260px}
 .mg-ico{width:56px;height:56px}
-.mg-shot{display:block;width:96%;height:auto;border:1px solid #B8C4D6;border-radius:6px}
+.mg-right{align-self:stretch;justify-content:flex-end;padding:6px 10px 6px 0}
+.mg-win .mg-acc{width:88%;margin-top:8px;padding:4px 8px;border-radius:6px;background:#F1F4F8;font-size:12px;font-weight:700;text-align:left}
