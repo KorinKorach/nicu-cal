@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicu Cal</title>
-<link rel="stylesheet" href="style.css?v=202612151726">
+<link rel="stylesheet" href="style.css?v=202612151731">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -95,8 +95,8 @@
   <h2>אחוזונים (משקל והיקף ראש)</h2>
   <label>מין <select id="sg-sex"><option value="">בחרו…</option><option value="m">זכר</option><option value="f">נקבה</option></select></label>
   <label>שבוע לידה (שבוע ויום) <input id="sg-ga" class="ga" type="text" inputmode="decimal" placeholder="36+3 או 36.3" autocomplete="off"></label>
-  <label>משקל לידה (בק"ג או בגרמים) <input id="sg-g" type="number" inputmode="decimal" step="0.001" min="0"></label>
-  <label>היקף ראש בלידה (בס"מ, למשל 33.5) <input id="hc-c" type="number" inputmode="decimal" step="0.1" min="0"></label>
+  <label>משקל לידה (בק"ג או בגרמים) <input id="sg-g" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3000"></label>
+  <label>היקף ראש בלידה (בס"מ) <input id="hc-c" type="number" inputmode="decimal" step="0.1" min="0" placeholder="למשל 33.5"></label>
   <div id="sg-out" class="out"></div>
   <div id="hc-out" class="out"></div>
   <details class="src"><summary>מקור והערות</summary>
@@ -233,7 +233,7 @@
   <h3 class="prcur">הזנת נתונים ללידה הנוכחית</h3>
   <p class="stdnote prcurnote">אם מופיעים פרטים של לידה אחרת, קודם לחצו על "לידה חדשה", כדי להימנע ממחיקה של נתונים קודמים.</p>
   <label>שבוע הריון (שבוע ויום) <input id="pr-ga" class="ga" type="text" inputmode="decimal" placeholder="28+3 או 28.3" autocomplete="off"></label>
-  <label>הערכת משקל (בק"ג או בגרמים) <input id="pr-w" type="number" inputmode="decimal" step="0.001" min="0"></label>
+  <label>הערכת משקל (בק"ג או בגרמים) <input id="pr-w" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3000"></label>
   <div id="pr-err"></div>
 
   <details class="dt"><summary>נתוני פתיחה</summary>
@@ -353,7 +353,7 @@
 </section>
 <section id="feed" class="panel">
   <h2>כלכלה גמישה</h2>
-  <label>משקל (בק"ג או בגרמים) <input id="fl-w" type="number" inputmode="decimal" step="0.001" min="0"></label>
+  <label>משקל (בק"ג או בגרמים) <input id="fl-w" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3000"></label>
   <label>מספר ארוחות ביממה <select id="fl-n"><option value="">בחרו…</option><option>6</option><option>7</option><option>8</option></select></label>
   <div id="fl-out" class="out"></div>
   <details class="src"><summary>מקור והערות</summary>
@@ -373,7 +373,7 @@
   <label>מין <select id="baby-sex"><option value="">בחרו…</option><option value="m">זכר</option><option value="f">נקבה</option></select></label>
   <label>תאריך ושעת לידה <input id="baby-birth" type="datetime-local"></label>
   <label>שבוע לידה (שבוע ויום) <input id="baby-ga" class="ga" type="text" inputmode="decimal" placeholder="36+3 או 36.3" autocomplete="off"></label>
-  <label>משקל לידה (בק"ג או בגרמים) <input id="baby-w" type="number" inputmode="decimal" step="0.001" min="0"></label>
+  <label>משקל לידה (בק"ג או בגרמים) <input id="baby-w" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3000"></label>
   <button type="button" class="pickbtn" data-tab="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg><span>בחר מחשבון</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button type="button" class="nowbtn" id="baby-clear">ניקוי</button>
 </section>
@@ -397,7 +397,7 @@
 
 <footer>כלי עזר בלבד. ההוראה הרפואית היא הקובעת. הנתונים לא נשלחים ולא נשמרים, למעט שמירה מקומית במכשיר בלשונית "קבלת פג ליחידה".<br><span class="credit">עדכון אחרון: דצמבר 2026</span><br><br><span class="credit">נבנה על ידי קורין קורח, אחות מוסמכת, טיפול מיוחד ביילוד,<br>בעזרת <bdi dir="ltr">Claude Code</bdi></span></footer>
 
-<script src="js/bundle.js?v=202612151726"></script>
+<script src="js/bundle.js?v=202612151731"></script>
 <script>
 (function(){clearTimeout(window._sp);var s=document.getElementById("splash");if(s){var wait=window._spT?Math.max(0,500-(Date.now()-window._spT)):0;setTimeout(function(){s.classList.add("off");setTimeout(function(){s.remove()},400)},wait)}
 if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
