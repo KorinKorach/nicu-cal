@@ -819,7 +819,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     return '<div class="range"><div class="rtitle">הטווח למין ולשבוע הזה (' + unit + ')</div><div class="rcols">' + c("אחוזון 10", p10) + c("חציון", med) + c("אחוזון 90", p90) + "</div></div>";
   }
   // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
-  const kgOk = (kg) => kg >= 0.3 && kg <= 8;
+  // טווח המשקל: 400 גרם עד 8 ק"ג. 400 עד 499 גרם דורש אישור ("כן, התכוונתי"), כי זה יכול להיות 4000 שנשכחה בו ספרה
+  let confirmedG = null;
+  const gOf = (kg) => Math.round(kg * 1000);
+  const kgOk = (kg) => kg >= 0.4 && kg <= 8 && (gOf(kg) >= 500 || gOf(kg) === confirmedG);
   const WRANGE = 'המשקל לא סביר. יש לבדוק את ההזנה';
   function kgOf(v) {
     const x = parseFloat(v);
@@ -1103,14 +1106,26 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     return h + "</ol>";
   }
   NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk;
-  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח (300 גרם עד 8 ק"ג)
-  ["sg-g", "pr-w", "fl-w", "baby-w"].forEach(function (id) {
-    const inp = $(id), w = document.createElement("p");
-    w.className = "err wwarn"; w.hidden = true; w.textContent = WRANGE;
+  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-400 עד 499 גרם
+  const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
+  WIDS.forEach(function (id) {
+    const inp = $(id), w = document.createElement("p"), btn = document.createElement("button");
+    w.className = "err wwarn"; w.hidden = true;
+    btn.type = "button"; btn.className = "wconfirm"; btn.hidden = true;
+    const txt = document.createElement("span"); txt.textContent = WRANGE;
+    w.append(txt, btn);
     inp.closest("label").after(w);
     inp.addEventListener("input", function () {
       const kg = kgOf(inp.value);
-      w.hidden = inp.value === "" || isNaN(kg) || kgOk(kg);
+      if (inp.value === "" || isNaN(kg) || kgOk(kg)) { w.hidden = true; return; }
+      w.hidden = false;
+      const ask = kg >= 0.4 && kg <= 8; // 400 עד 499 גרם שעוד לא אושר
+      txt.hidden = ask; btn.hidden = !ask;
+      if (ask) btn.textContent = "כן, התכוונתי ל-" + gOf(kg);
+    });
+    btn.addEventListener("click", function () {
+      confirmedG = gOf(kgOf(inp.value));
+      WIDS.forEach(function (o) { if ($(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
   });
   function renderDrugs() {
