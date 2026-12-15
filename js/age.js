@@ -13,7 +13,7 @@
   NT.correctedAge = function (gaWeeks, gaDays, ageHours) {
     if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "הטווח הנתמך: 22 עד 44 שבועות", field: "ga" };
     gaDays = gaDays || 0;
-    if (gaDays < 0 || gaDays > 6) return { error: "הימים חייבים להיות בין 0 ל-6", field: "ga" };
+    if (gaDays < 0 || gaDays > 6) return { error: "הטווח הנתמך: 0 עד 6 ימים", field: "ga" };
     if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
 
     const gaTotalDays = gaWeeks * 7 + gaDays;

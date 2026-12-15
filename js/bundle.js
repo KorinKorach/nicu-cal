@@ -13,7 +13,7 @@
   NT.correctedAge = function (gaWeeks, gaDays, ageHours) {
     if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "הטווח הנתמך: 22 עד 44 שבועות", field: "ga" };
     gaDays = gaDays || 0;
-    if (gaDays < 0 || gaDays > 6) return { error: "הימים חייבים להיות בין 0 ל-6", field: "ga" };
+    if (gaDays < 0 || gaDays > 6) return { error: "הטווח הנתמך: 0 עד 6 ימים", field: "ga" };
     if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
 
     const gaTotalDays = gaWeeks * 7 + gaDays;
@@ -727,7 +727,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const m = s.match(/^(\d{1,2})(?:\s*[+.,]\s*(\d)|\s+(\d)\s*\/\s*7)?$/);
     if (!m) return { error: "יש להזין שבוע ויום, למשל 36+3 או 36.3" };
     const w = parseInt(m[1], 10), d = parseInt(m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : "0", 10);
-    if (d > 6) return { error: "הימים חייבים להיות בין 0 ל-6" };
+    if (d > 6) return { error: "הטווח הנתמך: 0 עד 6 ימים" };
     return { w: w, d: d };
   }
 
@@ -1259,7 +1259,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     warnUnder(p + "-until", "e", "");
     if (!b) { out.textContent = ""; return; }
     const t0 = new Date(b).getTime(), t1 = u ? new Date(u).getTime() : Date.now();
-    if (t1 < t0) { out.textContent = ""; warnUnder(p + "-until", "e", "התאריך הרצוי הוא לפני הלידה"); return; }
+    if (t1 < t0) { out.textContent = ""; warnUnder(p + "-until", "e", "התאריך הרצוי לא יכול להיות לפני תאריך הלידה"); return; }
     const hrs = Math.floor((t1 - t0) / 3600000);
     out.textContent = "גיל: " + hrs + " שעות (" + Math.floor(hrs / 24) + " ימים ו-" + (hrs % 24) + " שעות)" + (u ? "" : ", עד עכשיו");
     $(hoursId).value = hrs;
