@@ -29,9 +29,9 @@
   // in: {incidencePer1000, gaWeeks, gaDays, tempF, romHours, gbs:'neg'|'pos'|'unk', abx:'none'|'gbs2'|'broad2'|'broad4'}
   NT.sepsisRisk = function (i) {
     const gaW = i.gaWeeks + (i.gaDays || 0) / 7;
-    if (!(gaW >= 34 && gaW <= 43)) return { error: "המודל מיועד לשבוע 34–43 (נבנה לשבוע 35 ומעלה)" };
-    if (!(i.tempF >= 95 && i.tempF <= 106)) return { error: "טמפרטורה לא סבירה" };
-    if (!(i.romHours >= 0)) return { error: "יש להזין זמן ירידת מים" };
+    if (!(gaW >= 34 && gaW <= 43)) return { error: "הטווח הנתמך: 34 עד 43 שבועות", field: "ga" };
+    if (!(i.tempF >= 95 && i.tempF <= 106)) return { error: "הטמפרטורה לא סבירה. יש לבדוק את ההזנה", field: "t" };
+    if (!(i.romHours >= 0)) return { error: "זמן ירידת המים לא סביר. יש לבדוק את ההזנה", field: "rom" };
     const abx1 = i.abx === "gbs2" || i.abx === "broad2" ? 1 : 0;
     const abx2 = i.abx === "broad4" ? 1 : 0;
     const z =

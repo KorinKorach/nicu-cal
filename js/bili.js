@@ -26,8 +26,8 @@
   // ga: שבוע לידה שלם (35 ומעלה). rf: יש גורם סיכון נוירוטוקסי נוסף (מעבר לפגות).
   NT.biliAAP = function (ga, ageHours, rf) {
     ga = Math.floor(ga);
-    if (ga < 35) return { error: "מתחת ל-35 שבועות משתמשים בחישוב הפגים" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (ga < 35) return { error: "מתחת ל-35 שבועות משתמשים בחישוב הפגים", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const A = NT.AAP;
     const photoName = rf ? "photoRF" : "photoNoRF", exchName = rf ? "exchRF" : "exchNoRF";
     const photoKey = ga >= (rf ? 38 : 40) ? (rf ? "38+" : "40+") : String(ga);
@@ -60,10 +60,10 @@
 
   NT.biliPreterm = function (gaWeeks, gaDays, ageHours, rf) {
     const days = gaWeeks * 7 + (gaDays || 0);
-    if (days >= 35 * 7) return { error: "נולד בשבוע 35 ומעלה" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (days >= 35 * 7) return { error: "נולד בשבוע 35 ומעלה", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const pma = days + Math.floor(ageHours / 24);
-    if (pma < 27 * 7) return { error: "הכלי מיועד לגיל מצטבר 27 שבועות ומעלה" };
+    if (pma < 27 * 7) return { error: "הכלי מיועד לגיל מצטבר 27 שבועות ומעלה", field: "ga" };
     const warnings = [];
     if (ageHours < 48) warnings.push("הכלי לא מיועד ליילודים מתחת ל-48 שעות");
     // הסף מפסיק לעלות כשגיל ההריון המצטבר מגיע ל-35 שבועות (סוף טווח הכלי של Stanford)
@@ -85,7 +85,7 @@
     const w = Math.floor(gaWeeks);
     if (w < 24) return { error: "out of range", silent: true };
     if (w > 34) return { error: "out of range", silent: true };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const f = Math.min(ageHours, 72) / 72;
     const exchUm = 80 + (10 * w - 80) * f, photoUm = 40 + (10 * w - 100 - 40) * f;
     return {

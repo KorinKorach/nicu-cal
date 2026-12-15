@@ -11,10 +11,10 @@
 
   // gaWeeks, gaDays: גיל הריון בלידה. ageHours: גיל כרונולוגי בשעות.
   NT.correctedAge = function (gaWeeks, gaDays, ageHours) {
-    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "שבוע לידה צריך להיות בין 22 ל-44" };
+    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "הטווח הנתמך: 22 עד 44 שבועות", field: "ga" };
     gaDays = gaDays || 0;
-    if (gaDays < 0 || gaDays > 6) return { error: "ימים חייבים להיות בין 0 ל-6" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (gaDays < 0 || gaDays > 6) return { error: "הימים חייבים להיות בין 0 ל-6", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
 
     const gaTotalDays = gaWeeks * 7 + gaDays;
     const ageDaysExact = ageHours / 24;
@@ -111,8 +111,8 @@
   // ga: שבוע לידה שלם (35 ומעלה). rf: יש גורם סיכון נוירוטוקסי נוסף (מעבר לפגות).
   NT.biliAAP = function (ga, ageHours, rf) {
     ga = Math.floor(ga);
-    if (ga < 35) return { error: "מתחת ל-35 שבועות משתמשים בחישוב הפגים" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (ga < 35) return { error: "מתחת ל-35 שבועות משתמשים בחישוב הפגים", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const A = NT.AAP;
     const photoName = rf ? "photoRF" : "photoNoRF", exchName = rf ? "exchRF" : "exchNoRF";
     const photoKey = ga >= (rf ? 38 : 40) ? (rf ? "38+" : "40+") : String(ga);
@@ -145,10 +145,10 @@
 
   NT.biliPreterm = function (gaWeeks, gaDays, ageHours, rf) {
     const days = gaWeeks * 7 + (gaDays || 0);
-    if (days >= 35 * 7) return { error: "נולד בשבוע 35 ומעלה" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (days >= 35 * 7) return { error: "נולד בשבוע 35 ומעלה", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const pma = days + Math.floor(ageHours / 24);
-    if (pma < 27 * 7) return { error: "הכלי מיועד לגיל מצטבר 27 שבועות ומעלה" };
+    if (pma < 27 * 7) return { error: "הכלי מיועד לגיל מצטבר 27 שבועות ומעלה", field: "ga" };
     const warnings = [];
     if (ageHours < 48) warnings.push("הכלי לא מיועד ליילודים מתחת ל-48 שעות");
     // הסף מפסיק לעלות כשגיל ההריון המצטבר מגיע ל-35 שבועות (סוף טווח הכלי של Stanford)
@@ -170,7 +170,7 @@
     const w = Math.floor(gaWeeks);
     if (w < 24) return { error: "out of range", silent: true };
     if (w > 34) return { error: "out of range", silent: true };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
     const f = Math.min(ageHours, 72) / 72;
     const exchUm = 80 + (10 * w - 80) * f, photoUm = 40 + (10 * w - 100 - 40) * f;
     return {
@@ -215,9 +215,9 @@
   // in: {incidencePer1000, gaWeeks, gaDays, tempF, romHours, gbs:'neg'|'pos'|'unk', abx:'none'|'gbs2'|'broad2'|'broad4'}
   NT.sepsisRisk = function (i) {
     const gaW = i.gaWeeks + (i.gaDays || 0) / 7;
-    if (!(gaW >= 34 && gaW <= 43)) return { error: "המודל מיועד לשבוע 34–43 (נבנה לשבוע 35 ומעלה)" };
-    if (!(i.tempF >= 95 && i.tempF <= 106)) return { error: "טמפרטורה לא סבירה" };
-    if (!(i.romHours >= 0)) return { error: "יש להזין זמן ירידת מים" };
+    if (!(gaW >= 34 && gaW <= 43)) return { error: "הטווח הנתמך: 34 עד 43 שבועות", field: "ga" };
+    if (!(i.tempF >= 95 && i.tempF <= 106)) return { error: "הטמפרטורה לא סבירה. יש לבדוק את ההזנה", field: "t" };
+    if (!(i.romHours >= 0)) return { error: "זמן ירידת המים לא סביר. יש לבדוק את ההזנה", field: "rom" };
     const abx1 = i.abx === "gbs2" || i.abx === "broad2" ? 1 : 0;
     const abx2 = i.abx === "broad4" ? 1 : 0;
     const z =
@@ -314,9 +314,9 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
 
   // משקל בגרמים. מחזיר { kg } או { error }
   function weightKg(grams) {
-    if (!(grams > 0)) return { error: "יש להזין משקל בקילוגרמים" };
-    if (grams < 100) return { error: "המשקל לא סביר. יש להזין בקילוגרמים, למשל 3.3" };
-    if (grams < 400 || grams > 6000) return { error: 'המשקל לא סביר (0.4 עד 6 ק"ג). יש לבדוק את ההזנה' };
+    // בתרופות IV המשקל מוזן בק"ג בלבד: מספר שנראה כמו גרמים מקבל התראה ייחודית; הטווח כמו בשאר המחשבונים (300 גרם עד 8 ק"ג)
+    if (grams > 10000) return { error: "יש להזין משקל בקילוגרמים", field: "w" };
+    if (!(grams >= 300 && grams <= 8000)) return { error: "המשקל לא סביר. יש לבדוק את ההזנה", field: "w" };
     return { kg: grams / 1000 };
   }
 
@@ -324,17 +324,16 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   const MAX_PER_KG = { amp: 100, cef: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
   function antibioticPerKg(perKg, max) {
     if (perKg === undefined || perKg === null || perKg === "") return { v: 50 };
-    if (!(perKg > 0)) return { error: 'יש להזין מינון במ"ג לק"ג לפי ההוראה' };
-    if (perKg > max) return { error: 'המינון לא סביר. יש להזין במ"ג לק"ג (למשל 50)' };
+    if (!(perKg > 0) || perKg > max) return { error: "המינון לא סביר. יש לבדוק את ההזנה", field: "dose" };
     return { v: perKg };
   }
 
   // אמפיצילין: מאריך 1 מ"ל: כופלים ב-5/4. ריכוז 200 מ"ג/מ"ל (1000 מ"ג ב-5 מ"ל)
   NT.ampicillin = function (grams, perKg) {
     const w = weightKg(grams);
-    if (w.error) return { error: w.error };
+    if (w.error) return w;
     const pk = antibioticPerKg(perKg, MAX_PER_KG.amp);
-    if (pk.error) return { error: pk.error };
+    if (pk.error) return pk;
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
     const draw = cut2(withExt / 200);
@@ -346,9 +345,9 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   // קלפורן (צפוטקסים): אותו חישוב כמו אמפיצילין. בקבוקון 1000 מ"ג מומס ב-4 מ"ל מים להזרקה, נפח סופי 4.5 מ"ל
   NT.cefotaxime = function (grams, perKg) {
     const w = weightKg(grams);
-    if (w.error) return { error: w.error };
+    if (w.error) return w;
     const pk = antibioticPerKg(perKg, MAX_PER_KG.cef);
-    if (pk.error) return { error: pk.error };
+    if (pk.error) return pk;
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
     const draw = cut2((withExt * 4.5) / 1000);
@@ -360,9 +359,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   // קפאין: אמפולה 25 מ"ג למ"ל. המינון (מ"ג/ק"ג) נקבע לפי ההוראה. מאריך כמו אמפיצילין (×5/4), משלימים ל-5 מ"ל בגלוקוז 5%
   NT.caffeine = function (grams, perKg) {
     const w = weightKg(grams);
-    if (w.error) return { error: w.error };
-    if (!(perKg > 0)) return { error: 'יש להזין מינון במ"ג לק"ג לפי ההוראה' };
-    if (perKg > 50) return { error: 'המינון לא סביר. יש להזין במ"ג לק"ג (למשל 20)' };
+    if (w.error) return w;
+    if (!(perKg > 0) || perKg > 50) return { error: "המינון לא סביר. יש לבדוק את ההזנה", field: "dose" };
     const dose = perKg * w.kg;
     const withExt = (dose * 5) / 4;
     const draw = cut2(withExt / 25);
@@ -374,8 +372,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   // גנטמיצין: מינון לפי שבוע לידה (שורת 0-7 ימים), ריכוז 3 מ"ג/מ"ל מוכן
   NT.gentamicin = function (grams, gaWeeks) {
     const w = weightKg(grams);
-    if (w.error) return { error: w.error };
-    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "שבוע הלידה צריך להיות בין 22 ל-44" };
+    if (w.error) return w;
+    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "הטווח הנתמך: 22 עד 44 שבועות", field: "ga" };
     const perKg = gaWeeks >= 35 ? 4 : gaWeeks >= 30 ? 4.5 : 5;
     const dose = perKg * w.kg;
     const res = { kg: w.kg, perKg: perKg, dose: dose };
@@ -586,9 +584,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       out.appendChild(box);
       var wi = box.querySelector("#eq-w"), od = box.querySelector("#eq-depth");
       wi.addEventListener("input", function () {
-        var kg = parseFloat(wi.value);
+        var kg = NT.kgOf(wi.value);
+        NT.warnUnder("eq-w", "e", "");
         if (isNaN(kg)) { od.textContent = ""; return; }
-        if (kg <= 0 || kg > 20) { od.innerHTML = '<p class="err">המשקל מוזן בקילוגרמים (למשל 3.3)</p>'; return; }
+        if (kg < 0.4 || kg > 8) { NT.warnUnder("eq-w", "e", NT.WRANGE); od.textContent = ""; return; }
         var d = 2 * (6 + 2 * kg), r = Math.round(d * 10) / 10;
         od.innerHTML = '<div class="card"><b>עומק הזונדה</b><span class="big">' + r + ' ס"מ</span><br><span dir="ltr">2 × (6 + (2 × ' + kg + ')) = ' + r + '</span></div>';
       });
@@ -705,6 +704,22 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   const $ = (id) => document.getElementById(id);
   const wd = (o) => o.weeks + " שבועות ו-" + o.days + " ימים";
   const err = (m) => '<p class="err">' + m + "</p>";
+  // התראה קטנה מתחת לתיבה: warnUnder(מזהה התיבה, מפתח, הודעה). מפתח מאפשר כמה מקורות לאותה תיבה, ושורה ריקה מנקה
+  const underWarns = {};
+  function warnUnder(id, key, msg) {
+    const el = $(id);
+    if (!el) return;
+    let u = underWarns[id];
+    if (!u || !u.p.isConnected) {
+      const p = document.createElement("p");
+      p.className = "err wwarn"; p.hidden = true;
+      el.closest("label").after(p);
+      u = underWarns[id] = { p: p, m: {} };
+    }
+    u.m[key] = msg || "";
+    const t = Object.keys(u.m).map((k) => u.m[k]).filter((x, i, a) => x && a.indexOf(x) === i);
+    u.p.innerHTML = t.join("<br>"); u.p.hidden = !t.length;
+  }
 
   // שבוע+יום בשדה אחד: 36+3, 36.3, 36 3/7, או 36
   function parseGA(s) {
@@ -771,10 +786,11 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   // ---------- גיל מתוקן ----------
   function renderAge() {
     const out = $("age-out"), ga = parseGA($("age-ga").value), h = parseFloat($("age-h").value);
+    warnUnder("age-ga", "e", ""); warnUnder("age-h", "e", "");
     if (!ga || isNaN(h)) { out.textContent = ""; return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (ga.error) { warnUnder("age-ga", "e", ga.error); out.textContent = ""; return; }
     const r = NT.correctedAge(ga.w, ga.d, h);
-    if (r.error) { out.innerHTML = err(r.error); return; }
+    if (r.error) { warnUnder(r.field === "h" ? "age-h" : "age-ga", "e", r.error); out.textContent = ""; return; }
     let html = '<div class="card"><b>גיל הריון מצטבר (<bdi dir=ltr>PMA</bdi>)</b><span class="big">' + wd(r.pma) + "</span></div>";
     html += '<div class="card"><b>גיל כרונולוגי</b>' + r.ageWholeDays + " ימים שלמים</div>";
     if (r.premature) {
@@ -831,23 +847,19 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     return x > 10 ? x / 1000 : x;
   }
   // ---------- SGA / LGA ----------
-  // הודעת "הטווח הנתמך" לשבוע ההריון: מוצגת קטנה מתחת לתיבת השבוע
-  const gaWarnEl = document.createElement("p");
-  gaWarnEl.className = "err wwarn"; gaWarnEl.hidden = true;
-  $("sg-ga").closest("label").after(gaWarnEl);
-  function gaWarn(m) { gaWarnEl.textContent = m || ""; gaWarnEl.hidden = !m; }
+  // התראות שבוע ההריון (טווח נתמך, פורמט) מוצגות קטנות מתחת לתיבת השבוע
   function renderSga() {
-    gaWarn("");
+    warnUnder("sg-ga", "w", "");
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (ga && !ga.error) { // טווח השבועות נבדק כבר כשהוזן שבוע, גם בלי משקל
       const t = NT.fentonSize("m", ga.w, ga.d, 1000);
-      if (t.error && t.error.indexOf("הטווח הנתמך") === 0) { gaWarn(t.error); out.textContent = ""; return; }
+      if (t.error && t.error.indexOf("הטווח הנתמך") === 0) { warnUnder("sg-ga", "w", t.error); out.textContent = ""; return; }
     }
+    if (ga && ga.error && !isNaN(g)) { warnUnder("sg-ga", "e", ga.error); out.textContent = ""; return; }
+    warnUnder("sg-ga", "e", "");
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
     if (!kgOk(kgIn)) { out.textContent = ""; return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
-    if (r.error && r.error.indexOf("הטווח הנתמך") === 0) { gaWarn(r.error); out.textContent = ""; return; }
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
     const pct = r.percentile < 0.1 ? "פחות מ-0.1" : r.percentile > 99.9 ? "מעל 99.9" : r.percentile.toFixed(1);
@@ -862,11 +874,12 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   // ---------- אחוזון היקף ראש ----------
   function renderHc() {
     const out = $("hc-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), c = parseFloat($("hc-c").value);
+    warnUnder("sg-ga", "h", ""); warnUnder("sg-ga", "eh", ""); warnUnder("hc-c", "e", "");
     if (!sex || !ga || isNaN(c)) { out.textContent = ""; return; }
-    if (c > 60) { out.innerHTML = err("היקף הראש מוזן בסנטימטרים (למשל 33.5)"); return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (ga.error) { warnUnder("sg-ga", "eh", ga.error); out.textContent = ""; return; }
+    if (c > 60 || !(c > 0)) { warnUnder("hc-c", "e", "היקף הראש לא סביר. יש לבדוק את ההזנה"); out.textContent = ""; return; }
     const r = NT.fentonHead(sex, ga.w, ga.d, c);
-    if (r.error) { out.innerHTML = err(r.error); return; }
+    if (r.error) { warnUnder("sg-ga", "h", r.error); out.textContent = ""; return; }
     const T = { SMALL: ["bad", "היקף ראש קטן לגיל ההריון"], NORMAL: ["ok", "היקף ראש תקין לגיל ההריון"], LARGE: ["mid", "היקף ראש גדול לגיל ההריון"] }[r.cls];
     const pct = r.percentile < 0.1 ? "פחות מ-0.1" : r.percentile > 99.9 ? "מעל 99.9" : r.percentile.toFixed(1);
     const zp = (z) => clamp01((z + 3) / 6);
@@ -960,18 +973,19 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     if (v !== null && !(v > 0)) v = null;
     const preWarn = ga && !ga.error && twoDigits("bili-ga") && ga.w < 35 ? '<p class="warn"><b>שימו לב: זו לשונית צהבת לשבוע 35 ומעלה.</b><br>לפגים (שבועות 24 עד 34+6) יש לעבור למחשבון "<a href="#" class="golink" id="bili-gopre">צהבת בפגים</a>".</p>' : "";
     $("bili-prewarn").innerHTML = preWarn;
+    warnUnder("bili-ga", "e", ""); warnUnder("bili-h", "e", "");
     if (!ga || isNaN(h) || (!ga.error && !twoDigits("bili-ga"))) { out.textContent = ""; return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (ga.error) { warnUnder("bili-ga", "e", ga.error); out.textContent = ""; return; }
     let html = "";
     if (ga.w >= 35) {
       const r = NT.biliAAP(ga.w, h, rf);
-      if (r.error) { out.innerHTML = err(r.error); return; }
+      if (r.error) { warnUnder(r.field === "h" ? "bili-h" : "bili-ga", "e", r.error); out.textContent = ""; return; }
       if (v !== null && !isNaN(v)) v = Math.round(v * 10 + 1e-9) / 10; // כמו ב-PediTools: מעגלים את הבילירובין לעשירית לפני ההשוואה לספים
       html = biliCard("<bdi dir=ltr>AAP 2022</bdi> (35 שבועות ומעלה)", r, v, h);
       if (v !== null && !isNaN(v)) html += biliRecs(r, v, h);
     } else {
       const r = NT.biliPreterm(ga.w, ga.d, h, rf);
-      if (r.error) { out.innerHTML = err(r.error); return; }
+      if (r.error) { warnUnder(r.field === "h" ? "bili-h" : "bili-ga", "e", r.error); out.textContent = ""; return; }
       html = biliCard("<bdi dir=ltr>Stanford Premie BiliRecs</bdi> (פגים), גיל מצטבר " + wd(r.pma), r, v, h);
       r.warnings.forEach((x) => (html += '<p class="warn">' + x + "</p>"));
     }
@@ -992,10 +1006,11 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const out = $("pbili-out"), ga = parseGA($("pbili-ga").value), h = parseFloat($("pbili-h").value);
     const vRaw = $("pbili-v").value, v = vRaw === "" ? null : parseFloat(vRaw);
     $("pbili-prewarn").innerHTML = ga && !ga.error && twoDigits("pbili-ga") && ga.w >= 35 ? '<p class="warn"><b>שימו לב: זו לשונית צהבת לשבועות 24 עד 34+6.</b><br>לשבוע 35 ומעלה יש לעבור למחשבון "<a href="#" class="golink" id="pbili-gobili">צהבת ביילודים</a>".</p>' : ga && !ga.error && twoDigits("pbili-ga") && ga.w < 24 ? '<p class="warn"><b>שימו לב: זו לשונית צהבת לשבועות 24 עד 34+6.</b></p>' : "";
+    warnUnder("pbili-ga", "e", ""); warnUnder("pbili-h", "e", "");
     if (!ga || isNaN(h) || (!ga.error && !twoDigits("pbili-ga"))) { out.textContent = ""; return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (ga.error) { warnUnder("pbili-ga", "e", ga.error); out.textContent = ""; return; }
     const r = NT.biliNICE(ga.w, h);
-    if (r.error) { out.innerHTML = r.silent ? "" : err(r.error); return; }
+    if (r.error) { if (!r.silent) warnUnder(r.field === "h" ? "pbili-h" : "pbili-ga", "e", r.error); out.textContent = ""; return; }
     $("pbili-curves").href = "curves.html#" + r.week;
     r.nice = true;
     let html = biliCard("עקומות <bdi dir=ltr>NICE</bdi>, שבוע " + r.week, r, v, h);
@@ -1020,12 +1035,13 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const out = $("sp-out"), ga = parseGA($("sp-ga").value);
     let t = parseFloat($("sp-t").value); const rom = parseFloat($("sp-rom").value);
     const gbs = $("sp-gbs").value, abx = $("sp-abx").value;
+    ["sp-ga", "sp-t", "sp-rom"].forEach((i) => warnUnder(i, "e", ""));
     if (!ga || isNaN(t) || isNaN(rom) || !gbs || !abx) { out.textContent = ""; return; }
-    if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (ga.error) { warnUnder("sp-ga", "e", ga.error); out.textContent = ""; return; }
     if (ga.w < 34) { out.textContent = ""; return; }
     t = t * 9 / 5 + 32; // המודל בפרנהייט
     const r = NT.sepsisRisk({ incidencePer1000: SP_INCIDENCE, gaWeeks: ga.w, gaDays: ga.d, tempF: t, romHours: rom, gbs: gbs, abx: abx });
-    if (r.error) { out.innerHTML = err(r.error); return; }
+    if (r.error) { warnUnder({ ga: "sp-ga", t: "sp-t", rom: "sp-rom" }[r.field], "e", r.error); out.textContent = ""; return; }
     const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
     let html = '<div class="card"><b>סיכון בלידה (לאלף)</b><span class="big">' + f2(r.atBirth) + "</span></div>";
     const lp = (x) => clamp01((Math.log10(Math.max(x, 0.03)) - Math.log10(0.03)) / (Math.log10(30) - Math.log10(0.03)));
@@ -1043,8 +1059,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     let m = "", cls = "warn";
     const low = !!(ga && !ga.error && ga.w < 34);
     if (ga && !ga.error) {
-      if (low) { m = "המודל לא מיועד למתחת ל-34 שבועות"; cls = "warn red"; }
-      else if (ga.w === 34) { m = "המודל נבדק על 35 שבועות ומעלה"; cls = "warn amber"; }
+      if (low) { m = "המודל לא מיועד למתחת ל-34 שבועות"; cls = "warn red wwarn"; }
+      else if (ga.w === 34) { m = "המודל נבדק על 35 שבועות ומעלה"; cls = "warn amber wwarn"; }
     }
     el.textContent = m;
     el.className = cls;
@@ -1117,7 +1133,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.warnUnder = warnUnder; NT.WRANGE = WRANGE;
   // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-300 עד 399 גרם
   const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
   WIDS.forEach(function (id) {
@@ -1150,6 +1166,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     $("dr-dose-row").hidden = !anti && drug !== "caf";
     $("dr-dose-note").hidden = !anti;
     $("dr-dose").placeholder = anti ? "למשל 100" : "למשל 20";
+    const drugFld = { w: "dr-w", dose: "dr-dose", ga: "dr-ga" };
+    ["dr-w", "dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
     let r;
     const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
@@ -1162,10 +1180,14 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     } else {
       const ga = parseGA($("dr-ga").value);
       if (!ga) { out.textContent = ""; return; }
-      if (ga.error) { out.innerHTML = err(ga.error); return; }
+      if (ga.error) { warnUnder("dr-ga", "e", ga.error); out.textContent = ""; return; }
       r = NT.gentamicin(g, ga.w);
     }
-    if (r.error) { out.innerHTML = err(r.error); return; }
+    if (r.error) {
+      if (r.field) warnUnder(drugFld[r.field], "e", r.error); else out.innerHTML = err(r.error);
+      if (r.field) out.textContent = "";
+      return;
+    }
     const base = r, mv = parseFloat(manualWE);
     let manErr = "";
     if (mv > 0) { const m = NT.applyManual(drug, r, mv); if (m.error) manErr = m.error; else r = m; }
@@ -1232,9 +1254,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   }
   function dtCalc(p, hoursId) {
     const b = $(p + "-birth").value, u = $(p + "-until").value, out = $(p + "-dtout");
+    warnUnder(p + "-until", "e", "");
     if (!b) { out.textContent = ""; return; }
     const t0 = new Date(b).getTime(), t1 = u ? new Date(u).getTime() : Date.now();
-    if (t1 < t0) { out.innerHTML = '<span class="err">התאריך הרצוי הוא לפני הלידה</span>'; return; }
+    if (t1 < t0) { out.textContent = ""; warnUnder(p + "-until", "e", "התאריך הרצוי הוא לפני הלידה"); return; }
     const hrs = Math.floor((t1 - t0) / 3600000);
     out.textContent = "גיל: " + hrs + " שעות (" + Math.floor(hrs / 24) + " ימים ו-" + (hrs % 24) + " שעות)" + (u ? "" : ", עד עכשיו");
     $(hoursId).value = hrs;
@@ -1408,9 +1431,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   const openSteps = {};
   function render() {
     const ga = NT.parseGA($("pr-ga").value), est = wOf("pr-w");
-    const errs = [];
-    if (ga && ga.error) errs.push(ga.error);
-    $("pr-err").innerHTML = errs.map((e) => '<p class="err">' + e + "</p>").join("");
+    $("pr-err").innerHTML = "";
+    NT.warnUnder("pr-ga", "e", ga && ga.error ? ga.error : "");
     const gaOk = ga && !ga.error ? ga : null;
     const estKg = est !== null && NT.kgOk(est) ? est : null;
 

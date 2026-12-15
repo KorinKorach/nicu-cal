@@ -113,9 +113,8 @@
   const openSteps = {};
   function render() {
     const ga = NT.parseGA($("pr-ga").value), est = wOf("pr-w");
-    const errs = [];
-    if (ga && ga.error) errs.push(ga.error);
-    $("pr-err").innerHTML = errs.map((e) => '<p class="err">' + e + "</p>").join("");
+    $("pr-err").innerHTML = "";
+    NT.warnUnder("pr-ga", "e", ga && ga.error ? ga.error : "");
     const gaOk = ga && !ga.error ? ga : null;
     const estKg = est !== null && NT.kgOk(est) ? est : null;
 

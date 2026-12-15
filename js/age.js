@@ -11,10 +11,10 @@
 
   // gaWeeks, gaDays: גיל הריון בלידה. ageHours: גיל כרונולוגי בשעות.
   NT.correctedAge = function (gaWeeks, gaDays, ageHours) {
-    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "שבוע לידה צריך להיות בין 22 ל-44" };
+    if (!(gaWeeks >= 22 && gaWeeks <= 44)) return { error: "הטווח הנתמך: 22 עד 44 שבועות", field: "ga" };
     gaDays = gaDays || 0;
-    if (gaDays < 0 || gaDays > 6) return { error: "ימים חייבים להיות בין 0 ל-6" };
-    if (!(ageHours >= 0)) return { error: "יש להזין גיל בשעות" };
+    if (gaDays < 0 || gaDays > 6) return { error: "הימים חייבים להיות בין 0 ל-6", field: "ga" };
+    if (!(ageHours >= 0)) return { error: "הגיל בשעות לא סביר. יש לבדוק את ההזנה", field: "h" };
 
     const gaTotalDays = gaWeeks * 7 + gaDays;
     const ageDaysExact = ageHours / 24;

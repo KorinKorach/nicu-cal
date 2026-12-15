@@ -171,9 +171,10 @@
       out.appendChild(box);
       var wi = box.querySelector("#eq-w"), od = box.querySelector("#eq-depth");
       wi.addEventListener("input", function () {
-        var kg = parseFloat(wi.value);
+        var kg = NT.kgOf(wi.value);
+        NT.warnUnder("eq-w", "e", "");
         if (isNaN(kg)) { od.textContent = ""; return; }
-        if (kg <= 0 || kg > 20) { od.innerHTML = '<p class="err">המשקל מוזן בקילוגרמים (למשל 3.3)</p>'; return; }
+        if (kg < 0.4 || kg > 8) { NT.warnUnder("eq-w", "e", NT.WRANGE); od.textContent = ""; return; }
         var d = 2 * (6 + 2 * kg), r = Math.round(d * 10) / 10;
         od.innerHTML = '<div class="card"><b>עומק הזונדה</b><span class="big">' + r + ' ס"מ</span><br><span dir="ltr">2 × (6 + (2 × ' + kg + ')) = ' + r + '</span></div>';
       });
