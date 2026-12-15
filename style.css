@@ -281,4 +281,4 @@ body.babyflow .clrhome{display:block}
 
 .wwarn{font-size:12.5px;margin:4px 0 0;text-align:right}
 .wconfirm{display:flex;align-items:center;gap:8px;font-size:13px;color:#b91c1c;cursor:pointer;margin-top:2px}
-.wconfirm input{width:20px;height:20px;flex:none;margin:0;padding:0;accent-color:#b91c1c}
+.wconfirm input{width:15px;height:15px;flex:none;margin:0;padding:0;accent-color:#b91c1c}
