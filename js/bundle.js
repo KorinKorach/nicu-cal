@@ -830,12 +830,23 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     return x > 10 ? x / 1000 : x;
   }
   // ---------- SGA / LGA ----------
+  // הודעת "הטווח הנתמך" לשבוע ההריון: מוצגת קטנה מתחת לתיבת השבוע
+  const gaWarnEl = document.createElement("p");
+  gaWarnEl.className = "err wwarn"; gaWarnEl.hidden = true;
+  $("sg-ga").closest("label").after(gaWarnEl);
+  function gaWarn(m) { gaWarnEl.textContent = m || ""; gaWarnEl.hidden = !m; }
   function renderSga() {
+    gaWarn("");
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
+    if (ga && !ga.error) { // טווח השבועות נבדק כבר כשהוזן שבוע, גם בלי משקל
+      const t = NT.fentonSize("m", ga.w, ga.d, 1000);
+      if (t.error && t.error.indexOf("הטווח הנתמך") === 0) { gaWarn(t.error); out.textContent = ""; return; }
+    }
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
     if (!kgOk(kgIn)) { out.textContent = ""; return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
+    if (r.error && r.error.indexOf("הטווח הנתמך") === 0) { gaWarn(r.error); out.textContent = ""; return; }
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
     const pct = r.percentile < 0.1 ? "פחות מ-0.1" : r.percentile > 99.9 ? "מעל 99.9" : r.percentile.toFixed(1);
