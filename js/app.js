@@ -117,10 +117,10 @@
     return '<div class="range"><div class="rtitle">הטווח למין ולשבוע הזה (' + unit + ')</div><div class="rcols">' + c("אחוזון 10", p10) + c("חציון", med) + c("אחוזון 90", p90) + "</div></div>";
   }
   // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
-  // טווח המשקל: 400 גרם עד 8 ק"ג. 400 עד 499 גרם דורש אישור ("כן, התכוונתי"), כי זה יכול להיות 4000 שנשכחה בו ספרה
+  // טווח המשקל: 300 גרם עד 8 ק"ג. מ-400 גרם ומעלה מחושב מיד; 300 עד 399 גרם דורש אישור ("כן, התכוונתי"), כי זה יכול להיות 3000 שנשכחה בו ספרה
   let confirmedG = null;
   const gOf = (kg) => Math.round(kg * 1000);
-  const kgOk = (kg) => kg >= 0.4 && kg <= 8 && (gOf(kg) >= 500 || gOf(kg) === confirmedG);
+  const kgOk = (kg) => kg >= 0.3 && kg <= 8 && (gOf(kg) >= 400 || gOf(kg) === confirmedG);
   const WRANGE = 'המשקל לא סביר. יש לבדוק את ההזנה';
   function kgOf(v) {
     const x = parseFloat(v);
@@ -404,7 +404,7 @@
     return h + "</ol>";
   }
   NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk;
-  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-400 עד 499 גרם
+  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-300 עד 399 גרם
   const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
   WIDS.forEach(function (id) {
     const inp = $(id), w = document.createElement("p"), btn = document.createElement("button");
@@ -417,7 +417,7 @@
       const kg = kgOf(inp.value);
       if (inp.value === "" || isNaN(kg) || kgOk(kg)) { w.hidden = true; return; }
       w.hidden = false;
-      const ask = kg >= 0.4 && kg <= 8; // 400 עד 499 גרם שעוד לא אושר
+      const ask = kg >= 0.3 && kg <= 8; // 300 עד 399 גרם שעוד לא אושר
       txt.hidden = ask; btn.hidden = !ask;
       if (ask) btn.textContent = "כן, התכוונתי ל-" + gOf(kg);
     });
