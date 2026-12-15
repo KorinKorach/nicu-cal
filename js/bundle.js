@@ -1116,17 +1116,18 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const txt = document.createElement("span"); txt.textContent = WRANGE;
     w.append(txt, btn);
     inp.closest("label").after(w);
-    inp.addEventListener("input", function () {
+    inp.addEventListener("input", function (e) {
       const kg = kgOf(inp.value);
-      if (inp.value === "" || isNaN(kg) || kgOk(kg)) { w.hidden = true; return; }
+      // הקלדה בפועל של משקל אחר מבטלת את האישור הקודם (עדכון אוטומטי משדה אחר לא מבטל)
+      if (e.isTrusted && !isNaN(kg) && confirmedG !== null && gOf(kg) !== confirmedG) confirmedG = null;
+      if (inp.value === "" || isNaN(kg) || (kgOk(kg) && gOf(kg) >= 400)) { w.hidden = true; return; }
       w.hidden = false;
-      const ask = kg >= 0.3 && kg <= 8; // 300 עד 399 גרם שעוד לא אושר
+      const ask = kg >= 0.3 && kg <= 8; // 300 עד 399 גרם: המשפט נשאר, והחישוב רק כשהתיבה מסומנת
       txt.hidden = ask; btn.hidden = !ask;
-      if (ask) { bt.innerHTML = "אני מאשר/ת שהמשקל הוא <bdi>" + gOf(kg) + "</bdi> גרם"; cb.checked = false; }
+      if (ask) { bt.innerHTML = "אני מאשר/ת שהמשקל הוא <bdi>" + gOf(kg) + "</bdi> גרם"; cb.checked = gOf(kg) === confirmedG; }
     });
     cb.addEventListener("change", function () {
-      if (!cb.checked) return;
-      confirmedG = gOf(kgOf(inp.value));
+      confirmedG = cb.checked ? gOf(kgOf(inp.value)) : null;
       WIDS.forEach(function (o) { if ($(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
   });
