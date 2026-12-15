@@ -687,7 +687,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   const w = document.getElementById("fl-w"), n = document.getElementById("fl-n"), out = document.getElementById("fl-out");
   const ROWS = [["מינימום לארוחה", 100], ["מקסימום לארוחה", 180], ["השלמה בזונדה (אם נדרש)", 120]];
   function render() {
-    const kg = parseFloat(w.value), meals = parseInt(n.value, 10);
+    const kg = NT.kgOf(w.value), meals = parseInt(n.value, 10);
     if (!w.value) { out.innerHTML = ""; return; }
     if (!(kg >= 0.4 && kg <= 6)) { out.innerHTML = '<p class="err">המשקל לא סביר (0.4 עד 6 ק"ג). יש לבדוק את ההזנה</p>'; return; }
     if (!meals) { out.innerHTML = ""; return; }
@@ -818,11 +818,16 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const c = (l, v) => '<div><small>' + l + "</small><b>" + v + "</b></div>";
     return '<div class="range"><div class="rtitle">הטווח למין ולשבוע הזה (' + unit + ')</div><div class="rcols">' + c("אחוזון 10", p10) + c("חציון", med) + c("אחוזון 90", p90) + "</div></div>";
   }
+  // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
+  function kgOf(v) {
+    const x = parseFloat(v);
+    if (isNaN(x)) return NaN;
+    return x > 10 ? x / 1000 : x;
+  }
   // ---------- SGA / LGA ----------
   function renderSga() {
-    const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = parseFloat($("sg-g").value), g = kgIn * 1000;
+    const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
-    if (kgIn > 20) { out.innerHTML = err("המשקל מוזן בקילוגרמים (למשל 3.3), לא בגרמים"); return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
     if (r.error) { out.innerHTML = err(r.error); return; }
@@ -1043,7 +1048,12 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   };
   function babyPush(src) {
     const v = $(src).value;
-    BABY_MAP[src].forEach(function (id) { $(id).value = v; $(id).dispatchEvent(new Event("input", { bubbles: true })); });
+    BABY_MAP[src].forEach(function (id) {
+      // תרופות IV מקבלות ק"ג בלבד, לכן משקל שהוזן בגרמים מומר לפני ההעברה
+      const kg = src === "baby-w" && id === "dr-w" ? kgOf(v) : NaN;
+      $(id).value = !isNaN(kg) ? String(kg) : v;
+      $(id).dispatchEvent(new Event("input", { bubbles: true }));
+    });
   }
   Object.keys(BABY_MAP).forEach((id) => $(id).addEventListener("input", () => babyPush(id)));
   function clearBaby() {
@@ -1089,7 +1099,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf;
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
@@ -1098,7 +1108,6 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     $("dr-dose-note").hidden = !anti;
     $("dr-dose").placeholder = anti ? "למשל 100" : "למשל 20";
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
-    if (kgIn > 20) { out.innerHTML = err("המשקל מוזן בקילוגרמים (למשל 3.3), לא בגרמים"); return; }
     let r;
     const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
     if (drug === "amp") r = NT.ampicillin(g, typed);
@@ -1338,7 +1347,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   function wOf(id) {
     const v = $(id).value;
     if (v === "") return null;
-    const kg = parseFloat(v);
+    const kg = NT.kgOf(v);
     if (isNaN(kg)) return null;
     return kg;
   }

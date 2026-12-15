@@ -95,7 +95,7 @@
   function wOf(id) {
     const v = $(id).value;
     if (v === "") return null;
-    const kg = parseFloat(v);
+    const kg = NT.kgOf(v);
     if (isNaN(kg)) return null;
     return kg;
   }
