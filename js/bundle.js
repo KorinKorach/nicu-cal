@@ -577,7 +577,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
         var w = document.getElementById("eq-w");
         if (!box.hidden) {
           var bw = document.getElementById("baby-w");
-          if (!w.value && bw && bw.value) { w.value = bw.value; w.dispatchEvent(new Event("input")); }
+          var bk = bw && bw.value ? NT.kgOf(bw.value) : NaN; // משקל שהוזן בגרמים בפרטי יילוד מומר לק"ג
+          if (!w.value && !isNaN(bk)) { w.value = String(bk); w.dispatchEvent(new Event("input")); }
           w.focus();
         }
       });
