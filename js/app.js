@@ -407,9 +407,10 @@
   // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-300 עד 399 גרם
   const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
   WIDS.forEach(function (id) {
-    const inp = $(id), w = document.createElement("p"), btn = document.createElement("button");
+    const inp = $(id), w = document.createElement("p"), btn = document.createElement("label");
+    const cb = document.createElement("input"), bt = document.createElement("span");
     w.className = "err wwarn"; w.hidden = true;
-    btn.type = "button"; btn.className = "wconfirm"; btn.hidden = true;
+    cb.type = "checkbox"; btn.className = "wconfirm"; btn.hidden = true; btn.append(cb, bt);
     const txt = document.createElement("span"); txt.textContent = WRANGE;
     w.append(txt, btn);
     inp.closest("label").after(w);
@@ -419,9 +420,10 @@
       w.hidden = false;
       const ask = kg >= 0.3 && kg <= 8; // 300 עד 399 גרם שעוד לא אושר
       txt.hidden = ask; btn.hidden = !ask;
-      if (ask) btn.textContent = "כן, התכוונתי ל-" + gOf(kg);
+      if (ask) { bt.innerHTML = "אני מאשר/ת שהמשקל הוא <bdi>" + gOf(kg) + "</bdi> גרם"; cb.checked = false; }
     });
-    btn.addEventListener("click", function () {
+    cb.addEventListener("change", function () {
+      if (!cb.checked) return;
       confirmedG = gOf(kgOf(inp.value));
       WIDS.forEach(function (o) { if ($(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
