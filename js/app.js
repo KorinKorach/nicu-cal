@@ -431,10 +431,12 @@
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.warnUnder = warnUnder; NT.WRANGE = WRANGE;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.warnUnder = warnUnder; NT.WRANGE = WRANGE; NT.attachWeightWarn = attachWeightWarn;
   // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-300 עד 399 גרם
   const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
-  WIDS.forEach(function (id) {
+  // התראת משקל + תיבת אישור (300 עד 399 גרם) מתחת לתיבה; נקרא גם לתיבות שנוצרות מאוחר (עומק זונדה)
+  function attachWeightWarn(id) {
+    if (WIDS.indexOf(id) < 0) WIDS.push(id);
     const inp = $(id), w = document.createElement("p"), btn = document.createElement("label");
     const cb = document.createElement("input"), bt = document.createElement("span");
     w.className = "err wwarn"; w.hidden = true;
@@ -454,9 +456,10 @@
     });
     cb.addEventListener("change", function () {
       confirmedG = cb.checked ? gOf(kgOf(inp.value)) : null;
-      WIDS.forEach(function (o) { if ($(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
+      WIDS.forEach(function (o) { if ($(o) && $(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
-  });
+  }
+  ["baby-w", "sg-g", "pr-w", "fl-w"].forEach(attachWeightWarn);
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";

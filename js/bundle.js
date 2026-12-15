@@ -583,11 +583,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       out.appendChild(lk);
       out.appendChild(box);
       var wi = box.querySelector("#eq-w"), od = box.querySelector("#eq-depth");
+      NT.attachWeightWarn("eq-w"); // ההתראה ותיבת האישור נרשמות לפני החישוב
       wi.addEventListener("input", function () {
         var kg = NT.kgOf(wi.value);
-        NT.warnUnder("eq-w", "e", "");
-        if (isNaN(kg)) { od.textContent = ""; return; }
-        if (kg < 0.4 || kg > 8) { NT.warnUnder("eq-w", "e", NT.WRANGE); od.textContent = ""; return; }
+        if (isNaN(kg) || !NT.kgOk(kg)) { od.textContent = ""; return; }
         var d = 2 * (6 + 2 * kg), r = Math.round(d * 10) / 10;
         od.innerHTML = '<div class="card"><b>עומק הזונדה</b><span class="big">' + r + ' ס"מ</span><br><span dir="ltr">2 × (6 + (2 × ' + kg + ')) = ' + r + '</span></div>';
       });
@@ -1133,10 +1132,12 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.warnUnder = warnUnder; NT.WRANGE = WRANGE;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.warnUnder = warnUnder; NT.WRANGE = WRANGE; NT.attachWeightWarn = attachWeightWarn;
   // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח, וכפתור אישור ל-300 עד 399 גרם
   const WIDS = ["baby-w", "sg-g", "pr-w", "fl-w"];
-  WIDS.forEach(function (id) {
+  // התראת משקל + תיבת אישור (300 עד 399 גרם) מתחת לתיבה; נקרא גם לתיבות שנוצרות מאוחר (עומק זונדה)
+  function attachWeightWarn(id) {
+    if (WIDS.indexOf(id) < 0) WIDS.push(id);
     const inp = $(id), w = document.createElement("p"), btn = document.createElement("label");
     const cb = document.createElement("input"), bt = document.createElement("span");
     w.className = "err wwarn"; w.hidden = true;
@@ -1156,9 +1157,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     });
     cb.addEventListener("change", function () {
       confirmedG = cb.checked ? gOf(kgOf(inp.value)) : null;
-      WIDS.forEach(function (o) { if ($(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
+      WIDS.forEach(function (o) { if ($(o) && $(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
-  });
+  }
+  ["baby-w", "sg-g", "pr-w", "fl-w"].forEach(attachWeightWarn);
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
