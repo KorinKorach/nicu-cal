@@ -117,6 +117,8 @@
     return '<div class="range"><div class="rtitle">הטווח למין ולשבוע הזה (' + unit + ')</div><div class="rcols">' + c("אחוזון 10", p10) + c("חציון", med) + c("אחוזון 90", p90) + "</div></div>";
   }
   // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
+  const kgOk = (kg) => kg >= 0.3 && kg <= 8;
+  const WRANGE = 'המשקל לא סביר (0.3 עד 8 ק"ג). יש לבדוק את ההזנה';
   function kgOf(v) {
     const x = parseFloat(v);
     if (isNaN(x)) return NaN;
@@ -127,6 +129,7 @@
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (!kgOk(kgIn)) { out.innerHTML = err(WRANGE); return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
@@ -397,7 +400,7 @@
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.WRANGE = WRANGE;
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";

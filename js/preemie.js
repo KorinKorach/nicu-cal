@@ -115,10 +115,10 @@
     const ga = NT.parseGA($("pr-ga").value), est = wOf("pr-w");
     const errs = [];
     if (ga && ga.error) errs.push(ga.error);
-    if (est !== null && est > 20) errs.push('המשקל מוזן בקילוגרמים (למשל 1.1), לא בגרמים');
+    if (est !== null && !NT.kgOk(est)) errs.push(NT.WRANGE);
     $("pr-err").innerHTML = errs.map((e) => '<p class="err">' + e + "</p>").join("");
     const gaOk = ga && !ga.error ? ga : null;
-    const estKg = est !== null && est > 0 && est <= 20 ? est : null;
+    const estKg = est !== null && NT.kgOk(est) ? est : null;
 
     // אינטובציה: לפי הערכת המשקל
     const sizes = tubeSizes(estKg, gaOk);

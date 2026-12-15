@@ -5,7 +5,7 @@
   function render() {
     const kg = NT.kgOf(w.value), meals = parseInt(n.value, 10);
     if (!w.value) { out.innerHTML = ""; return; }
-    if (!(kg >= 0.4 && kg <= 6)) { out.innerHTML = '<p class="err">המשקל לא סביר (0.4 עד 6 ק"ג). יש לבדוק את ההזנה</p>'; return; }
+    if (!NT.kgOk(kg)) { out.innerHTML = '<p class="err">' + NT.WRANGE + '</p>'; return; }
     if (!meals) { out.innerHTML = ""; return; }
     out.innerHTML = ROWS.map(function (r) {
       return '<div class="card"><b>' + r[0] + '</b><span class="big"><bdi>' + Math.round(kg * r[1] / meals) + '</bdi> מ"ל</span>' +

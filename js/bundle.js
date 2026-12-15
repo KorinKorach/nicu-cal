@@ -689,7 +689,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   function render() {
     const kg = NT.kgOf(w.value), meals = parseInt(n.value, 10);
     if (!w.value) { out.innerHTML = ""; return; }
-    if (!(kg >= 0.4 && kg <= 6)) { out.innerHTML = '<p class="err">המשקל לא סביר (0.4 עד 6 ק"ג). יש לבדוק את ההזנה</p>'; return; }
+    if (!NT.kgOk(kg)) { out.innerHTML = '<p class="err">' + NT.WRANGE + '</p>'; return; }
     if (!meals) { out.innerHTML = ""; return; }
     out.innerHTML = ROWS.map(function (r) {
       return '<div class="card"><b>' + r[0] + '</b><span class="big"><bdi>' + Math.round(kg * r[1] / meals) + '</bdi> מ"ל</span>' +
@@ -819,6 +819,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     return '<div class="range"><div class="rtitle">הטווח למין ולשבוע הזה (' + unit + ')</div><div class="rcols">' + c("אחוזון 10", p10) + c("חציון", med) + c("אחוזון 90", p90) + "</div></div>";
   }
   // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
+  const kgOk = (kg) => kg >= 0.3 && kg <= 8;
+  const WRANGE = 'המשקל לא סביר (0.3 עד 8 ק"ג). יש לבדוק את ההזנה';
   function kgOf(v) {
     const x = parseFloat(v);
     if (isNaN(x)) return NaN;
@@ -829,6 +831,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
+    if (!kgOk(kgIn)) { out.innerHTML = err(WRANGE); return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
@@ -1099,7 +1102,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.WRANGE = WRANGE;
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
@@ -1367,10 +1370,10 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const ga = NT.parseGA($("pr-ga").value), est = wOf("pr-w");
     const errs = [];
     if (ga && ga.error) errs.push(ga.error);
-    if (est !== null && est > 20) errs.push('המשקל מוזן בקילוגרמים (למשל 1.1), לא בגרמים');
+    if (est !== null && !NT.kgOk(est)) errs.push(NT.WRANGE);
     $("pr-err").innerHTML = errs.map((e) => '<p class="err">' + e + "</p>").join("");
     const gaOk = ga && !ga.error ? ga : null;
-    const estKg = est !== null && est > 0 && est <= 20 ? est : null;
+    const estKg = est !== null && NT.kgOk(est) ? est : null;
 
     // אינטובציה: לפי הערכת המשקל
     const sizes = tubeSizes(estKg, gaOk);
