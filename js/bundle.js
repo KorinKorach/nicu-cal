@@ -689,7 +689,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   function render() {
     const kg = NT.kgOf(w.value), meals = parseInt(n.value, 10);
     if (!w.value) { out.innerHTML = ""; return; }
-    if (!NT.kgOk(kg)) { out.innerHTML = '<p class="err">' + NT.WRANGE + '</p>'; return; }
+    if (!NT.kgOk(kg)) { out.innerHTML = ""; return; }
     if (!meals) { out.innerHTML = ""; return; }
     out.innerHTML = ROWS.map(function (r) {
       return '<div class="card"><b>' + r[0] + '</b><span class="big"><bdi>' + Math.round(kg * r[1] / meals) + '</bdi> מ"ל</span>' +
@@ -831,7 +831,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
-    if (!kgOk(kgIn)) { out.innerHTML = err(WRANGE); return; }
+    if (!kgOk(kgIn)) { out.textContent = ""; return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
@@ -1102,7 +1102,17 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.WRANGE = WRANGE;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk;
+  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח (300 גרם עד 8 ק"ג)
+  ["sg-g", "pr-w", "fl-w", "baby-w"].forEach(function (id) {
+    const inp = $(id), w = document.createElement("p");
+    w.className = "err wwarn"; w.hidden = true; w.textContent = WRANGE;
+    inp.closest("label").after(w);
+    inp.addEventListener("input", function () {
+      const kg = kgOf(inp.value);
+      w.hidden = inp.value === "" || isNaN(kg) || kgOk(kg);
+    });
+  });
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
@@ -1370,7 +1380,6 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const ga = NT.parseGA($("pr-ga").value), est = wOf("pr-w");
     const errs = [];
     if (ga && ga.error) errs.push(ga.error);
-    if (est !== null && !NT.kgOk(est)) errs.push(NT.WRANGE);
     $("pr-err").innerHTML = errs.map((e) => '<p class="err">' + e + "</p>").join("");
     const gaOk = ga && !ga.error ? ga : null;
     const estKg = est !== null && NT.kgOk(est) ? est : null;

@@ -129,7 +129,7 @@
     const out = $("sg-out"), sex = $("sg-sex").value, ga = parseGA($("sg-ga").value), kgIn = kgOf($("sg-g").value), g = Math.round(kgIn * 1000);
     if (!sex || !ga || isNaN(g)) { out.textContent = ""; return; }
     if (ga.error) { out.innerHTML = err(ga.error); return; }
-    if (!kgOk(kgIn)) { out.innerHTML = err(WRANGE); return; }
+    if (!kgOk(kgIn)) { out.textContent = ""; return; }
     const r = NT.fentonSize(sex, ga.w, ga.d, g);
     if (r.error) { out.innerHTML = err(r.error); return; }
     const T = { SGA: ["bad", "קטן לגיל ההריון (<bdi dir=ltr>SGA</bdi>)"], AGA: ["ok", "גודל תקין לגיל ההריון (<bdi dir=ltr>AGA</bdi>)"], LGA: ["mid", "גדול לגיל ההריון (<bdi dir=ltr>LGA</bdi>)"] }[r.cls];
@@ -400,7 +400,17 @@
     }
     return h + "</ol>";
   }
-  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk; NT.WRANGE = WRANGE;
+  NT.parseGA = parseGA; NT.stepsHtml = stepsHtml; NT.kgOf = kgOf; NT.kgOk = kgOk;
+  // התראה קטנה מתחת לתיבת המשקל כשהערך מחוץ לטווח (300 גרם עד 8 ק"ג)
+  ["sg-g", "pr-w", "fl-w", "baby-w"].forEach(function (id) {
+    const inp = $(id), w = document.createElement("p");
+    w.className = "err wwarn"; w.hidden = true; w.textContent = WRANGE;
+    inp.closest("label").after(w);
+    inp.addEventListener("input", function () {
+      const kg = kgOf(inp.value);
+      w.hidden = inp.value === "" || isNaN(kg) || kgOk(kg);
+    });
+  });
   function renderDrugs() {
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
