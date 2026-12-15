@@ -118,7 +118,7 @@
   }
   // משקל יילוד: מספר מעל 10 נקרא כגרמים (אין יילוד מעל 10 ק"ג), אחרת ק"ג
   const kgOk = (kg) => kg >= 0.3 && kg <= 8;
-  const WRANGE = 'המשקל לא סביר (0.3 עד 8 ק"ג). יש לבדוק את ההזנה';
+  const WRANGE = 'המשקל לא סביר. יש לבדוק את ההזנה';
   function kgOf(v) {
     const x = parseFloat(v);
     if (isNaN(x)) return NaN;
