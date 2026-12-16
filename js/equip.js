@@ -126,6 +126,23 @@
       sterile: true,
       img: "equipment/lp.jpg",
       alt: "הציוד לביצוע LP מסודר על העגלה"
+    },
+    {
+      title: "ביצוע SPA (ניקור שלפוחית)",
+      items: [
+        "כפפות סטריליות",
+        "פדים סטריליים עם תמיסת חיטוי (כלורהקסידין 2%)",
+        "פדים סטריליים יבשים",
+        "ג'ל אולטרסאונד סטרילי",
+        "מזרק 5 מ\"ל",
+        "מחט כחולה",
+        "שקופית לקיבוע (<bdi dir=ltr>Tegaderm</bdi>)",
+        "מבחנה סטרילית שקופה",
+        "כוס סטרילית לשתן (לא חובה)"
+      ],
+      sterile: true,
+      img: "equipment/spa.jpg",
+      alt: "הציוד לביצוע SPA מסודר על העגלה"
     }
   ];
   var sel = document.getElementById("eq-sel"), out = document.getElementById("eq-out");
