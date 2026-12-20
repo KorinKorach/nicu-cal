@@ -381,9 +381,7 @@
   function babyPush(src) {
     const v = $(src).value;
     BABY_MAP[src].forEach(function (id) {
-      // תרופות IV מקבלות ק"ג בלבד, לכן משקל שהוזן בגרמים מומר לפני ההעברה
-      const kg = src === "baby-w" && id === "dr-w" ? kgOf(v) : NaN;
-      $(id).value = !isNaN(kg) ? String(kg) : v;
+      $(id).value = v;
       $(id).dispatchEvent(new Event("input", { bubbles: true }));
     });
   }
@@ -459,17 +457,19 @@
       WIDS.forEach(function (o) { if ($(o) && $(o).value !== "") $(o).dispatchEvent(new Event("input", { bubbles: true })); });
     });
   }
-  ["baby-w", "sg-g", "pr-w", "fl-w"].forEach(attachWeightWarn);
+  ["baby-w", "sg-g", "pr-w", "fl-w", "dr-w"].forEach(attachWeightWarn);
   function renderDrugs() {
-    const out = $("dr-out"), drug = $("dr-drug").value, kgIn = parseFloat($("dr-w").value), g = Math.round(kgIn * 1000);
+    // המשקל מתקבל בק"ג או בגרמים (kgOf), והחישובים בתרופות עובדים תמיד בגרמים שמחושבים מהק"ג
+    const out = $("dr-out"), drug = $("dr-drug").value, kgIn = kgOf($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
     const anti = drug === "amp" || drug === "cef";
     $("dr-dose-row").hidden = !anti && drug !== "caf";
     $("dr-dose-note").hidden = !anti;
-    $("dr-dose").placeholder = anti ? "למשל 100" : "למשל 20";
+    $("dr-dose").placeholder = anti ? "למשל 50" : "למשל 20";
     const drugFld = { w: "dr-w", dose: "dr-dose", ga: "dr-ga" };
-    ["dr-w", "dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
+    ["dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
+    if (!kgOk(kgIn)) { out.textContent = ""; return; } // ההתראה ותיבת האישור מתחת לתיבת המשקל
     let r;
     const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
     if (drug === "amp") r = NT.ampicillin(g, typed);
