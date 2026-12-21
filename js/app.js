@@ -418,6 +418,9 @@
       } else if (drug === "cef") {
         h += '<li>מדללים את הבקבוקון (1000 מ"ג) ב-4 מ"ל מים להזרקה: נפח סופי 4.5 מ"ל (1000 מ"ג ב-4.5 מ"ל)</li>';
         h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " × " + n(4.5) + " ÷ " + n(1000) + " = " + ans(ml(r.draw), ML) + "</li>";
+      } else if (drug === "taz") {
+        h += '<li>מדללים את הבקבוקון (4.5 גרם) ב-20 מ"ל מים להזרקה: 225 מ"ג למ"ל</li>';
+        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(225) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else if (drug === "caf") {
         h += '<li>אמפולה: 25 מ"ג למ"ל</li>';
         h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(25) + " = " + ans(ml(r.draw), ML) + "</li>";
@@ -462,10 +465,11 @@
     // המשקל מתקבל בק"ג או בגרמים (kgOf), והחישובים בתרופות עובדים תמיד בגרמים שמחושבים מהק"ג
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = kgOf($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
-    const anti = drug === "amp" || drug === "cef";
+    const anti = drug === "amp" || drug === "cef" || drug === "taz";
     $("dr-dose-row").hidden = !anti && drug !== "caf";
     $("dr-dose-note").hidden = !anti;
-    $("dr-dose").placeholder = anti ? "למשל 50" : "למשל 20";
+    $("dr-dose-def").textContent = drug === "taz" ? "100" : "50";
+    $("dr-dose").placeholder = anti ? "למשל " + (drug === "taz" ? "100" : "50") : "למשל 20";
     const drugFld = { w: "dr-w", dose: "dr-dose", ga: "dr-ga" };
     ["dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
@@ -474,6 +478,7 @@
     const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
     if (drug === "amp") r = NT.ampicillin(g, typed);
     else if (drug === "cef") r = NT.cefotaxime(g, typed);
+    else if (drug === "taz") r = NT.tazocin(g, typed);
     else if (drug === "caf") {
       const pk = parseFloat($("dr-dose").value);
       if (isNaN(pk)) { out.textContent = ""; return; }
@@ -494,7 +499,7 @@
     if (mv > 0) { const m = NT.applyManual(drug, r, mv); if (m.error) manErr = m.error; else r = m; }
     const pure = drug === "gen" && r.mode === "pure";
     const row = (k, v) => '<div class="rrow"><span>' + k + "</span><b>" + v + "</b></div>";
-    let h = '<div class="card"><b class="ctitle">' + '<bdi dir="ltr">' + ({ amp: "Ampicillin", cef: "Cefotaxime (Claforan)", gen: "Gentamicin", caf: "Caffeine Citrate" }[drug]) + "</bdi> – משקל " + mg(r.kg) + ' ק"ג</b>';
+    let h = '<div class="card"><b class="ctitle">' + '<bdi dir="ltr">' + ({ amp: "Ampicillin", cef: "Cefotaxime (Claforan)", gen: "Gentamicin", caf: "Caffeine Citrate", taz: "Tazocin" }[drug]) + "</bdi> – משקל " + mg(r.kg) + ' ק"ג</b>';
     h += row("מינון ללא מאריך", mg(base.dose) + ' מ"ג');
     h += row("מינון עם מאריך", mg(base.withExt) + ' מ"ג');
     h += '<div class="rrow manrow"><label for="dr-manual">מינון עם מאריך לפי הוראה רפואית</label><span class="manin"><input id="dr-manual" type="text" inputmode="decimal" autocomplete="off" value="' + manualWE + '"> מ"ג</span></div>';

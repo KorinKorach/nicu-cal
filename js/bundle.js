@@ -320,9 +320,9 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
   }
 
   // אמפיצילין וקלפורן: המינון (מ"ג/ק"ג) לפי ההוראה; אם לא הוזן, 50
-  const MAX_PER_KG = { amp: 100, cef: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
-  function antibioticPerKg(perKg, max) {
-    if (perKg === undefined || perKg === null || perKg === "") return { v: 50 };
+  const MAX_PER_KG = { amp: 100, cef: 100, taz: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
+  function antibioticPerKg(perKg, max, def) {
+    if (perKg === undefined || perKg === null || perKg === "") return { v: def || 50 };
     if (!(perKg > 0) || perKg > max) return { error: "המינון לא סביר. יש לבדוק את ההזנה", field: "dose" };
     return { v: perKg };
   }
@@ -350,6 +350,20 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
     const draw = cut2((withExt * 4.5) / 1000);
+    if (draw > 5) return { error: 'המינון גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
+    const saline = cut2(5 - draw);
+    return { kg: w.kg, perKg: pk.v, dose: dose, withExt: withExt, draw: draw, saline: saline, give: 4 };
+  };
+
+  // טזוצין (פיפרצילין/טזובקטם): בקבוקון 4.5 גרם (4 גרם + 0.5 גרם) מומס ב-20 מ"ל מים להזרקה = 225 מ"ג למ"ל. אותו חישוב כמו אמפיצילין. ברירת מחדל 100 מ"ג/ק"ג
+  NT.tazocin = function (grams, perKg) {
+    const w = weightKg(grams);
+    if (w.error) return w;
+    const pk = antibioticPerKg(perKg, MAX_PER_KG.taz, 100);
+    if (pk.error) return pk;
+    const dose = pk.v * w.kg;
+    const withExt = (dose * 5) / 4;
+    const draw = cut2(withExt / 225);
     if (draw > 5) return { error: 'המינון גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
     const saline = cut2(5 - draw);
     return { kg: w.kg, perKg: pk.v, dose: dose, withExt: withExt, draw: draw, saline: saline, give: 4 };
@@ -400,7 +414,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     } else {
       o.dose = (we * 4) / 5; o.give = 4;
       if (MAX_PER_KG[drug] && o.dose / r.kg > MAX_PER_KG[drug] + 1e-6) return { error: "המינון שהוזן גדול מדי" };
-      o.draw = drug === "amp" ? cut2(we / 200) : drug === "cef" ? cut2((we * 4.5) / 1000) : drug === "caf" ? cut2(we / 25) : cut2(we / 3);
+      o.draw = drug === "amp" ? cut2(we / 200) : drug === "cef" ? cut2((we * 4.5) / 1000) : drug === "caf" ? cut2(we / 25) : drug === "taz" ? cut2(we / 225) : cut2(we / 3);
       if (drug === "gen") o.mode = "dilute";
       if (o.draw > 5) return { error: 'המינון שהוזן גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
       o.saline = cut2(5 - o.draw);
@@ -1135,6 +1149,9 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       } else if (drug === "cef") {
         h += '<li>מדללים את הבקבוקון (1000 מ"ג) ב-4 מ"ל מים להזרקה: נפח סופי 4.5 מ"ל (1000 מ"ג ב-4.5 מ"ל)</li>';
         h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " × " + n(4.5) + " ÷ " + n(1000) + " = " + ans(ml(r.draw), ML) + "</li>";
+      } else if (drug === "taz") {
+        h += '<li>מדללים את הבקבוקון (4.5 גרם) ב-20 מ"ל מים להזרקה: 225 מ"ג למ"ל</li>';
+        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(225) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else if (drug === "caf") {
         h += '<li>אמפולה: 25 מ"ג למ"ל</li>';
         h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(25) + " = " + ans(ml(r.draw), ML) + "</li>";
@@ -1179,10 +1196,11 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     // המשקל מתקבל בק"ג או בגרמים (kgOf), והחישובים בתרופות עובדים תמיד בגרמים שמחושבים מהק"ג
     const out = $("dr-out"), drug = $("dr-drug").value, kgIn = kgOf($("dr-w").value), g = Math.round(kgIn * 1000);
     $("dr-ga-row").hidden = drug !== "gen";
-    const anti = drug === "amp" || drug === "cef";
+    const anti = drug === "amp" || drug === "cef" || drug === "taz";
     $("dr-dose-row").hidden = !anti && drug !== "caf";
     $("dr-dose-note").hidden = !anti;
-    $("dr-dose").placeholder = anti ? "למשל 50" : "למשל 20";
+    $("dr-dose-def").textContent = drug === "taz" ? "100" : "50";
+    $("dr-dose").placeholder = anti ? "למשל " + (drug === "taz" ? "100" : "50") : "למשל 20";
     const drugFld = { w: "dr-w", dose: "dr-dose", ga: "dr-ga" };
     ["dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
@@ -1191,6 +1209,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const typed = $("dr-dose").value === "" ? "" : parseFloat($("dr-dose").value);
     if (drug === "amp") r = NT.ampicillin(g, typed);
     else if (drug === "cef") r = NT.cefotaxime(g, typed);
+    else if (drug === "taz") r = NT.tazocin(g, typed);
     else if (drug === "caf") {
       const pk = parseFloat($("dr-dose").value);
       if (isNaN(pk)) { out.textContent = ""; return; }
@@ -1211,7 +1230,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     if (mv > 0) { const m = NT.applyManual(drug, r, mv); if (m.error) manErr = m.error; else r = m; }
     const pure = drug === "gen" && r.mode === "pure";
     const row = (k, v) => '<div class="rrow"><span>' + k + "</span><b>" + v + "</b></div>";
-    let h = '<div class="card"><b class="ctitle">' + '<bdi dir="ltr">' + ({ amp: "Ampicillin", cef: "Cefotaxime (Claforan)", gen: "Gentamicin", caf: "Caffeine Citrate" }[drug]) + "</bdi> – משקל " + mg(r.kg) + ' ק"ג</b>';
+    let h = '<div class="card"><b class="ctitle">' + '<bdi dir="ltr">' + ({ amp: "Ampicillin", cef: "Cefotaxime (Claforan)", gen: "Gentamicin", caf: "Caffeine Citrate", taz: "Tazocin" }[drug]) + "</bdi> – משקל " + mg(r.kg) + ' ק"ג</b>';
     h += row("מינון ללא מאריך", mg(base.dose) + ' מ"ג');
     h += row("מינון עם מאריך", mg(base.withExt) + ' מ"ג');
     h += '<div class="rrow manrow"><label for="dr-manual">מינון עם מאריך לפי הוראה רפואית</label><span class="manin"><input id="dr-manual" type="text" inputmode="decimal" autocomplete="off" value="' + manualWE + '"> מ"ג</span></div>';

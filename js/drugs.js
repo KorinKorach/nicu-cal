@@ -14,9 +14,9 @@
   }
 
   // אמפיצילין וקלפורן: המינון (מ"ג/ק"ג) לפי ההוראה; אם לא הוזן, 50
-  const MAX_PER_KG = { amp: 100, cef: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
-  function antibioticPerKg(perKg, max) {
-    if (perKg === undefined || perKg === null || perKg === "") return { v: 50 };
+  const MAX_PER_KG = { amp: 100, cef: 100, taz: 100 }; // מקסימום מ"ג לק"ג, לפי NeoFax כפי שנמסר על ידי קורין
+  function antibioticPerKg(perKg, max, def) {
+    if (perKg === undefined || perKg === null || perKg === "") return { v: def || 50 };
     if (!(perKg > 0) || perKg > max) return { error: "המינון לא סביר. יש לבדוק את ההזנה", field: "dose" };
     return { v: perKg };
   }
@@ -44,6 +44,20 @@
     const dose = pk.v * w.kg;
     const withExt = (dose * 5) / 4;
     const draw = cut2((withExt * 4.5) / 1000);
+    if (draw > 5) return { error: 'המינון גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
+    const saline = cut2(5 - draw);
+    return { kg: w.kg, perKg: pk.v, dose: dose, withExt: withExt, draw: draw, saline: saline, give: 4 };
+  };
+
+  // טזוצין (פיפרצילין/טזובקטם): בקבוקון 4.5 גרם (4 גרם + 0.5 גרם) מומס ב-20 מ"ל מים להזרקה = 225 מ"ג למ"ל. אותו חישוב כמו אמפיצילין. ברירת מחדל 100 מ"ג/ק"ג
+  NT.tazocin = function (grams, perKg) {
+    const w = weightKg(grams);
+    if (w.error) return w;
+    const pk = antibioticPerKg(perKg, MAX_PER_KG.taz, 100);
+    if (pk.error) return pk;
+    const dose = pk.v * w.kg;
+    const withExt = (dose * 5) / 4;
+    const draw = cut2(withExt / 225);
     if (draw > 5) return { error: 'המינון גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
     const saline = cut2(5 - draw);
     return { kg: w.kg, perKg: pk.v, dose: dose, withExt: withExt, draw: draw, saline: saline, give: 4 };
@@ -94,7 +108,7 @@
     } else {
       o.dose = (we * 4) / 5; o.give = 4;
       if (MAX_PER_KG[drug] && o.dose / r.kg > MAX_PER_KG[drug] + 1e-6) return { error: "המינון שהוזן גדול מדי" };
-      o.draw = drug === "amp" ? cut2(we / 200) : drug === "cef" ? cut2((we * 4.5) / 1000) : drug === "caf" ? cut2(we / 25) : cut2(we / 3);
+      o.draw = drug === "amp" ? cut2(we / 200) : drug === "cef" ? cut2((we * 4.5) / 1000) : drug === "caf" ? cut2(we / 25) : drug === "taz" ? cut2(we / 225) : cut2(we / 3);
       if (drug === "gen") o.mode = "dilute";
       if (o.draw > 5) return { error: 'המינון שהוזן גדול מדי: צריך לשאוב יותר מ-5 מ"ל' };
       o.saline = cut2(5 - o.draw);
