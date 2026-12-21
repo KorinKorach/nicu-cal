@@ -598,7 +598,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
       var box = document.createElement("div");
       box.className = "eqcbox";
       box.hidden = true;
-      box.innerHTML = '<label>משקל היילוד (בק"ג או בגרמים) <input id="eq-w" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3300"></label><div id="eq-depth" class="out"></div><p class="eqfm" dir="ltr">2 × (6 + (2 × משקל היילוד)) = עומק בס"מ</p>';
+      box.innerHTML = '<label>משקל היילוד (בק"ג או בגרמים) <input id="eq-w" type="number" inputmode="decimal" step="0.001" min="0" placeholder="3.3 או 3300"></label><div id="eq-depth" class="out"></div><p class="eqfm" dir="ltr">2 × (6 + (2 × משקל היילוד בק"ג)) = עומק בס"מ</p>';
       lk.addEventListener("click", function (e) {
         e.preventDefault();
         box.hidden = !box.hidden;
