@@ -1135,30 +1135,30 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     const MG = 'מ"ג', ML = 'מ"ל';
     let h = '<ol class="steps">';
     if (r.manual) h += '<li>מינון עם מאריך לפי הוראה רפואית: <b>' + n(mg(r.withExt)) + " " + MG + "</b></li>";
-    else h += '<li>מינון ליילוד: ' + n(mg(r.perKg)) + " × " + n(mg(r.kg)) + " = " + ans(mg(r.dose), MG) + "</li>";
+    else h += '<li>מינון ליילוד: ' + n(mg(r.kg)) + " × " + n(mg(r.perKg)) + " = " + ans(mg(r.dose), MG) + "</li>";
     if (drug === "gen" && r.mode === "pure") {
-      if (!r.manual) h += '<li>מוסיפים 3 מ"ג למאריך (1 מ"ל): ' + n(mg(r.dose)) + " + " + n(3) + " = " + ans(mg(r.withExt), MG) + "</li>";
-      h += "<li>שואבים תרופה טהורה (<bdi dir=ltr>PURE</bdi>): " + n(mg(r.withExt)) + " ÷ " + n(3) + " = " + ans(ml(r.draw), ML) + "</li>";
-      if (r.manual) h += "<li>נותנים ליילוד: (" + n(mg(r.withExt)) + " − " + n(3) + ") ÷ " + n(3) + " = " + ans(ml(r.give), ML) + "</li>";
-      else h += "<li>נותנים ליילוד: " + n(mg(r.dose)) + " ÷ " + n(3) + " = " + ans(ml(r.give), ML) + "</li>";
+      if (!r.manual) h += '<li>מוסיפים 3 מ"ג למאריך (1 מ"ל): ' + n(3) + " + " + n(mg(r.dose)) + " = " + ans(mg(r.withExt), MG) + "</li>";
+      h += "<li>שואבים תרופה טהורה (<bdi dir=ltr>PURE</bdi>): " + n(3) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
+      if (r.manual) h += "<li>נותנים ליילוד: " + n(3) + " ÷ (" + n(3) + " − " + n(mg(r.withExt)) + ") = " + ans(ml(r.give), ML) + "</li>";
+      else h += "<li>נותנים ליילוד: " + n(3) + " ÷ " + n(mg(r.dose)) + " = " + ans(ml(r.give), ML) + "</li>";
     } else {
-      if (!r.manual) h += "<li>מינון עם מאריך: " + n(mg(r.dose)) + " × " + n(5) + " ÷ " + n(4) + " = " + ans(mg(r.withExt), MG) + "</li>";
+      if (!r.manual) h += "<li>מינון עם מאריך: " + n(4) + " ÷ " + n(5) + " × " + n(mg(r.dose)) + " = " + ans(mg(r.withExt), MG) + "</li>";
       if (drug === "amp") {
         h += '<li>מדללים את הבקבוקון (1000 מ"ג) ב-5 מ"ל מים להזרקה: 200 מ"ג למ"ל</li>';
-        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(200) + " = " + ans(ml(r.draw), ML) + "</li>";
+        h += "<li>שואבים תרופה: " + n(200) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else if (drug === "cef") {
         h += '<li>מדללים את הבקבוקון (1000 מ"ג) ב-4 מ"ל מים להזרקה: נפח סופי 4.5 מ"ל (1000 מ"ג ב-4.5 מ"ל)</li>';
-        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " × " + n(4.5) + " ÷ " + n(1000) + " = " + ans(ml(r.draw), ML) + "</li>";
+        h += "<li>שואבים תרופה: " + n(1000) + " ÷ " + n(4.5) + " × " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else if (drug === "taz") {
         h += '<li>מדללים את הבקבוקון (4.5 גרם) ב-20 מ"ל מים להזרקה: 225 מ"ג למ"ל</li>';
-        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(225) + " = " + ans(ml(r.draw), ML) + "</li>";
+        h += "<li>שואבים תרופה: " + n(225) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else if (drug === "caf") {
         h += '<li>אמפולה: 25 מ"ג למ"ל</li>';
-        h += "<li>שואבים תרופה: " + n(mg(r.withExt)) + " ÷ " + n(25) + " = " + ans(ml(r.draw), ML) + "</li>";
+        h += "<li>שואבים תרופה: " + n(25) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       } else {
-        h += '<li>שואבים תרופה (3 מ"ג למ"ל): ' + n(mg(r.withExt)) + " ÷ " + n(3) + " = " + ans(ml(r.draw), ML) + "</li>";
+        h += '<li>שואבים תרופה (3 מ"ג למ"ל): ' + n(3) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       }
-      h += "<li>משלימים ב" + (drug === "caf" ? "גלוקוז 5%" : "סליין") + ": " + n(5) + " − " + n(ml(r.draw)) + " = " + ans(ml(r.saline), ML) + ' (סה"כ 5 מ"ל)</li>';
+      h += "<li>משלימים ב" + (drug === "caf" ? "גלוקוז 5%" : "סליין") + ": " + n(ml(r.draw)) + " − " + n(5) + " = " + ans(ml(r.saline), ML) + ' (סה"כ 5 מ"ל)</li>';
       h += '<li>נותנים ליילוד: <b>4 מ"ל</b> (' + n(mg(r.dose)) + ' מ"ג)</li>';
     }
     return h + "</ol>";
