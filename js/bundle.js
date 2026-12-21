@@ -1200,7 +1200,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     $("dr-dose-row").hidden = !anti && drug !== "caf";
     $("dr-dose-note").hidden = !anti;
     $("dr-dose-def").textContent = drug === "taz" ? "100" : "50";
-    $("dr-dose").placeholder = anti ? "למשל " + (drug === "taz" ? "100" : "50") : "למשל 20";
+    $("dr-dose").placeholder = anti ? "למשל " + (drug === "taz" ? "100" : "50") : "למשל 10";
     const drugFld = { w: "dr-w", dose: "dr-dose", ga: "dr-ga" };
     ["dr-dose", "dr-ga"].forEach((i) => warnUnder(i, "e", ""));
     if (!drug || isNaN(g)) { out.textContent = ""; return; }
