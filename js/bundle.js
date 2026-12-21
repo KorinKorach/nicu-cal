@@ -1139,8 +1139,8 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     if (drug === "gen" && r.mode === "pure") {
       if (!r.manual) h += '<li>מוסיפים 3 מ"ג למאריך (1 מ"ל): ' + n(3) + " + " + n(mg(r.dose)) + " = " + ans(mg(r.withExt), MG) + "</li>";
       h += "<li>שואבים תרופה טהורה (<bdi dir=ltr>PURE</bdi>): " + n(3) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
-      if (r.manual) h += "<li>נותנים ליילוד: " + n(3) + " ÷ (" + n(3) + " − " + n(mg(r.withExt)) + ") = " + ans(ml(r.give), ML) + "</li>";
-      else h += "<li>נותנים ליילוד: " + n(3) + " ÷ " + n(mg(r.dose)) + " = " + ans(ml(r.give), ML) + "</li>";
+      if (r.manual) h += "<li>ניתן ליילוד: " + n(3) + " ÷ (" + n(3) + " − " + n(mg(r.withExt)) + ") = " + ans(ml(r.give), ML) + "</li>";
+      else h += "<li>ניתן ליילוד: " + n(3) + " ÷ " + n(mg(r.dose)) + " = " + ans(ml(r.give), ML) + "</li>";
     } else {
       if (!r.manual) h += "<li>מינון עם מאריך: " + n(4) + " ÷ " + n(5) + " × " + n(mg(r.dose)) + " = " + ans(mg(r.withExt), MG) + "</li>";
       if (drug === "amp") {
@@ -1159,7 +1159,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
         h += '<li>שואבים תרופה (3 מ"ג למ"ל): ' + n(3) + " ÷ " + n(mg(r.withExt)) + " = " + ans(ml(r.draw), ML) + "</li>";
       }
       h += "<li>משלימים ב" + (drug === "caf" ? "גלוקוז 5%" : "סליין") + ": " + n(ml(r.draw)) + " − " + n(5) + " = " + ans(ml(r.saline), ML) + ' (סה"כ 5 מ"ל)</li>';
-      h += '<li>נותנים ליילוד: <b>4 מ"ל</b> (' + n(mg(r.dose)) + ' מ"ג)</li>';
+      h += '<li>ניתן ליילוד: <b>4 מ"ל</b> (' + n(mg(r.dose)) + ' מ"ג)</li>';
     }
     return h + "</ol>";
   }
@@ -1237,7 +1237,7 @@ NT.fentonHead=function(sex,gaWeeks,gaDays,hc){
     if (manErr) h += '<p class="err">' + manErr + "</p>";
     h += row(r.manual ? "שואבים מהתרופה (לפי ההוראה)" : "שואבים מהתרופה", ml(r.draw) + ' מ"ל');
     h += row(drug === "caf" ? "משלימים בגלוקוז 5%" : "משלימים בסליין", pure ? "ללא סליין (<bdi dir=ltr>PURE</bdi>)" : ml(r.saline) + ' מ"ל');
-    if (pure) h += row("נותנים ליילוד", ml(r.give) + ' מ"ל');
+    if (pure) h += row("ניתן ליילוד", ml(r.give) + ' מ"ל');
     h += '<div class="calcrow"><button type="button" class="calcbtn" id="dr-toggle" aria-expanded="' + showSteps + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/></svg><span>' + (showSteps ? "הסתר את החישוב" : "הצג את החישוב") + '</span></button><button type="button" class="calcbtn" id="dr-calc-open" aria-label="מחשבון"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>מחשבון</span></button></div>';
     h += '<div id="dr-steps"' + (showSteps ? "" : " hidden") + ">" + stepsHtml(drug, r) + "</div></div>";
     h += '<p class="warn" style="text-align:center">המחשבון נועד לוודא חישובים שנעשו באופן עצמאי ולא מחליף אותם. יש להשוות תמיד מול ההוראה הרפואית.</p>';
